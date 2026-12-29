@@ -1,0 +1,585 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proof dependencies · Extremes of the zero-average GFF</title>
+<style>
+* {box-sizing:border-box}
+body {margin:0;background:#f3f5f7;color:#142337;font:15px/1.5 system-ui,sans-serif}
+header,main {max-width:1450px;margin:auto;padding:24px 3%}
+header {padding-bottom:0;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+h1,h2,p {margin:0}
+h1 {font:600 clamp(22px,2.4vw,32px)/1.2 Georgia,serif}
+h2 {font:600 24px/1.2 Georgia,serif;margin:10px 0}
+header p,small {color:#4d6275;font-size:13px}
+header p {margin-top:6px}
+a {color:#2c507d;text-underline-offset:3px}
+main {display:grid;grid-template-columns:minmax(0,1.6fr) minmax(345px,1fr);gap:22px;align-items:start}
+figure,aside {margin:0;border:1px solid #dae1e8;border-radius:12px;background:white;min-width:0}
+figure {padding:12px}
+figcaption {font-size:13px;padding:4px 8px 10px;color:#4d6275}
+svg {display:block;width:100%;height:auto}
+.node {cursor:pointer}
+.node:is(:hover,:focus-visible,.selected) path {stroke:#13263e;stroke-width:3px}
+.edge {opacity:.73}
+.edge.incoming,.edge.outgoing {opacity:1}
+.edge.incoming path,.edge.outgoing path {stroke:#142337;stroke-width:2.3px}
+.edge.incoming polygon,.edge.outgoing polygon {stroke:#142337;fill:#142337}
+aside {position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto;padding:22px}
+#summary {font-size:14px;color:#35485b}
+.row,nav {display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+.row {justify-content:space-between;margin-bottom:16px;font-size:13px}
+nav {margin-top:7px}
+nav a {border:1px solid #d5dfe9;border-radius:6px;text-decoration:none;font-size:13px;padding:5px 9px}
+nav a:hover {background:#edf3fa}
+#status {border-radius:5px;padding:4px 7px;font-weight:600}
+.input {background:#eef2fb;color:#304b80}
+.open {background:#fff6e3;color:#814e09}
+.reduction {background:#eae6fa;color:#4c348d}
+.checked {background:#def4ec;color:#12614f}
+h3 {font-size:12px;letter-spacing:1.1px;text-transform:uppercase;margin:20px 0 5px;color:#476079}
+details {margin-top:10px;border-top:1px solid #e4eaf0}
+summary {cursor:pointer;font-size:13px;padding:10px 0;overflow-wrap:anywhere}
+summary small {display:block;margin-left:16px;font-size:12px}
+pre {font:12.5px/1.6 "DejaVu Sans Mono",monospace;white-space:pre-wrap;overflow-wrap:anywhere;padding:13px;margin:0;background:#f2f5f9;border-radius:8px}
+#picker {display:none}
+@media(max-width:1040px){
+  main {grid-template-columns:1fr;max-width:830px}
+  header {max-width:830px}
+  aside {position:static;max-height:none}
+  #picker {display:block;margin-bottom:15px;width:100%;padding:10px;background:#fff;color:inherit;border:1px solid #ccd8e4;border-radius:6px;font-size:16px}
+  #details {scroll-margin-top:10px}
+}
+@media(max-width:630px){
+ figure {overflow-x:auto}
+ svg {min-width:710px}
+ aside {padding:15px}
+}
+</style>
+</head>
+<body>
+<header>
+<div><h1>Extremes of the zero-average Gaussian free field</h1>
+<p>Das &amp; Hazra · d ≥ 3 · Lean 4 proof plan</p></div>
+<a href="https://arxiv.org/abs/1808.03500v1" target="_blank" rel="noopener">arXiv:1808.03500v1</a>
+</header>
+<main>
+<figure>
+<figcaption>Arrows run from prerequisites to conclusions. Select a node to see its Lean statement and proof status.</figcaption>
+<svg width="737pt" height="770pt"
+ viewBox="0.00 0.00 737.18 769.68" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(15.84 753.84)">
+<title>proof</title>
+<polygon fill="#ffffff" stroke="transparent" points="-15.84,15.84 -15.84,-753.84 721.34,-753.84 721.34,15.84 -15.84,15.84"/>
+<polygon fill="#eef2fb" stroke="transparent" points="139.75,-9 139.75,-33 212.75,-33 212.75,-9 139.75,-9"/>
+<text text-anchor="start" x="145.75" y="-18.2" font-family="DejaVu Sans" font-size="11.00" fill="#304b80">Cited input</text>
+<polygon fill="#fff6e3" stroke="transparent" points="217.75,-9 217.75,-33 287.75,-33 287.75,-9 217.75,-9"/>
+<text text-anchor="start" x="223.75" y="-18.2" font-family="DejaVu Sans" font-size="11.00" fill="#814e09">Open step</text>
+<polygon fill="#eae6fa" stroke="transparent" points="292.75,-9 292.75,-33 481.75,-33 481.75,-9 292.75,-9"/>
+<text text-anchor="start" x="298.75" y="-18.2" font-family="DejaVu Sans" font-size="11.00" fill="#4c348d">Open result · reduction checked</text>
+<polygon fill="#def4ec" stroke="transparent" points="486.75,-9 486.75,-33 565.75,-33 565.75,-9 486.75,-9"/>
+<text text-anchor="start" x="492.75" y="-18.2" font-family="DejaVu Sans" font-size="11.00" fill="#12614f">Proved step</text>
+<!-- decay&#45;&gt;diagonal -->
+<g id="edge&#45;decay&#45;diagonal" class="edge">
+<title>decay&#45;&gt;diagonal</title>
+<path fill="none" stroke="#79879a" stroke-width="1.2" d="M176.64,-703.34C205.24,-694.5 241.22,-683.38 271.44,-674.03"/>
+<polygon fill="#79879a" stroke="#79879a" stroke-width="1.2" points="272.35,-676.1 277.8,-672.07 271.02,-671.82 272.35,-676.1"/>
+</g>
+<!-- exitZ&#45;&gt;diagonal -->
+<g id="edge&#45;exitZ&#45;diagonal" class="edge">
+<title>exitZ&#45;&gt;diagonal</title>
+<path fill="none" stroke="#79879a" stroke-width="1.2" d="M279.56,-701.85C288.4,-694.1 298.94,-684.86 308.31,-676.64"/>
+<polygon fill="#79879a" stroke="#79879a" stroke-width="1.2" points="310.05,-678.1 313.38,-672.2 307.09,-674.73 310.05,-678.1"/>
+</g>
+<!-- exitT&#45;&gt;diagonal -->
+<g id="edge&#45;exitT&#45;diagonal" class="edge">
+<title>exitT&#45;&gt;diagonal</title>
+<path fill="none" stroke="#79879a" stroke-width="1.2" d="M387.17,-701.85C378.13,-694.03 367.33,-684.69 357.76,-676.41"/>
+<polygon fill="#79879a" stroke="#79879a" stroke-width="1.2" points="359.19,-674.69 352.89,-672.2 356.26,-678.08 359.19,-674.69"/>
+</g>
+<!-- torus&#45;&gt;diagonal -->
+<g id="edge&#45;torus&#45;diagonal" class="edge">
+<title>torus&#45;&gt;diagonal</title>
+<path fill="none" stroke="#79879a" stroke-width="1.2" d="M485.85,-704.16C457.98,-695.19 422.18,-683.68 392.23,-674.05"/>
+<polygon fill="#79879a" stroke="#79879a" stroke-width="1.2" points="392.71,-671.85 385.94,-672.02 391.34,-676.12 392.71,-671.85"/>
+</g>
+<!-- diagonal&#45;&gt;rate -->
+<g id="edge&#45;diagonal&#45;rate" class="edge">
+<title>diagonal&#45;&gt;rate</title>
+<path fill="none" stroke="#79879a" stroke-width="1.2" d="M333,-635.85C333,-628.82 333,-620.56 333,-612.95"/>
+<polygon fill="#79879a" stroke="#79879a" stroke-width="1.2" points="335.24,-612.6 333,-606.2 330.76,-612.6 335.24,-612.6"/>
+</g>
+<!-- rate&#45;&gt;boundary -->
+<g id="edge&#45;rate&#45;boundary" class="edge">
+<title>rate&#45;&gt;boundary</title>
+<path fill="none" stroke="#79879a" stroke-width="1.2" d="M333,-569.85C333,-562.82 333,-554.56 333,-546.95"/>
+<polygon fill="#79879a" stroke="#79879a" stroke-width="1.2" points="335.24,-546.6 333,-540.2 330.76,-546.6 335.24,-546.6"/>
+</g>
+<!-- couple&#45;&gt;bulk -->
+<g id="edge&#45;couple&#45;bulk" class="edge">
+<title>couple&#45;&gt;bulk</title>
+<path fill="none" stroke="#79879a" stroke-width="1.2" d="M546.53,-569.85C540.11,-562.24 532.48,-553.2 525.65,-545.1"/>
+<polygon fill="#79879a" stroke="#79879a" stroke-width="1.2" points="527.35,-543.65 521.51,-540.2 523.93,-546.53 527.35,-543.65"/>
+</g>
+<!-- couple&#45;&gt;compare -->
+<g id="edge&#45;couple&#45;compare" class="edge">
+<title>couple&#45;&gt;compare</title>
+<path fill="none" stroke="#79879a" stroke-width="1.2" d="M571.98,-569.87C595.95,-530.1 647.03,-430.49 598,-372 596.62,-370.35 509.09,-355.04 435.01,-342.33"/>
+<polygon fill="#79879a" stroke="#79879a" stroke-width="1.2" points="435.02,-340.06 428.34,-341.19 434.27,-344.48 435.02,-340.06"/>
+</g>
+<!-- boundary&#45;&gt;events -->
+<g id="edge&#45;boundary&#45;events" class="edge">
+<title>boundary&#45;&gt;events</title>
+<path fill="none" stroke="#79879a" stroke-width="1.2" d="M333,-503.85C333,-496.82 333,-488.56 333,-480.95"/>
+<polygon fill="#79879a" stroke="#79879a" stroke-width="1.2" points="335.24,-480.6 333,-474.2 330.76,-480.6 335.24,-480.6"/>
+</g>
+<!-- bulk&#45;&gt;events -->
+<g id="edge&#45;bulk&#45;events" class="edge">
+<title>bulk&#45;&gt;events</title>
+<path fill="none" stroke="#79879a" stroke-width="1.2" d="M460.37,-503.85C437.36,-495.39 409.51,-485.14 385.73,-476.39"/>
+<polygon fill="#79879a" stroke="#79879a" stroke-width="1.2" points="386.24,-474.19 379.46,-474.09 384.69,-478.4 386.24,-474.19"/>
+</g>
+<!-- events&#45;&gt;test -->
+<g id="edge&#45;events&#45;test" class="edge">
+<title>events&#45;&gt;test</title>
+<path fill="none" stroke="#79879a" stroke-width="1.2" d="M333,-437.85C333,-430.82 333,-422.56 333,-414.95"/>
+<polygon fill="#79879a" stroke="#79879a" stroke-width="1.2" points="335.24,-414.6 333,-408.2 330.76,-414.6 335.24,-414.6"/>
+</g>
+<!-- cch&#45;&gt;test -->
+<g id="edge&#45;cch&#45;test" class="edge">
+<title>cch&#45;&gt;test</title>
+<path fill="none" stroke="#79879a" stroke-width="1.2" d="M235.64,-437.85C252.79,-429.6 273.45,-419.66 291.32,-411.06"/>
+<polygon fill="#79879a" stroke="#79879a" stroke-width="1.2" points="292.46,-412.99 297.26,-408.2 290.52,-408.95 292.46,-412.99"/>
+</g>
+<!-- cch&#45;&gt;slutsky -->
+<g id="edge&#45;cch&#45;slutsky" class="edge">
+<title>cch&#45;&gt;slutsky</title>
+<path fill="none" stroke="#79879a" stroke-width="1.2" d="M198.72,-437.75C197.42,-407.66 199,-345.07 230,-306 239.25,-294.35 252.03,-285.47 265.45,-278.76"/>
+<polygon fill="#79879a" stroke="#79879a" stroke-width="1.2" points="266.41,-280.78 271.23,-276.01 264.49,-276.74 266.41,-280.78"/>
+</g>
+<!-- test&#45;&gt;compare -->
+<g id="edge&#45;test&#45;compare" class="edge">
+<title>test&#45;&gt;compare</title>
+<path fill="none" stroke="#79879a" stroke-width="1.2" d="M333,-371.85C333,-364.82 333,-356.56 333,-348.95"/>
+<polygon fill="#79879a" stroke="#79879a" stroke-width="1.2" points="335.24,-348.6 333,-342.2 330.76,-348.6 335.24,-348.6"/>
+</g>
+<!-- metric&#45;&gt;compare -->
+<g id="edge&#45;metric&#45;compare" class="edge">
+<title>metric&#45;&gt;compare</title>
+<path fill="none" stroke="#79879a" stroke-width="1.2" d="M464.03,-371.85C440.26,-363.35 411.47,-353.05 386.93,-344.28"/>
+<polygon fill="#79879a" stroke="#79879a" stroke-width="1.2" points="387.57,-342.13 380.79,-342.09 386.06,-346.35 387.57,-342.13"/>
+</g>
+<!-- compare&#45;&gt;slutsky -->
+<g id="edge&#45;compare&#45;slutsky" class="edge">
+<title>compare&#45;&gt;slutsky</title>
+<path fill="none" stroke="#79879a" stroke-width="1.2" d="M333,-305.85C333,-298.82 333,-290.56 333,-282.95"/>
+<polygon fill="#79879a" stroke="#79879a" stroke-width="1.2" points="335.24,-282.6 333,-276.2 330.76,-282.6 335.24,-282.6"/>
+</g>
+<!-- exist&#45;&gt;slutsky -->
+<g id="edge&#45;exist&#45;slutsky" class="edge">
+<title>exist&#45;&gt;slutsky</title>
+<path fill="none" stroke="#79879a" stroke-width="1.2" d="M459.64,-305.85C436.76,-297.39 409.07,-287.14 385.42,-278.39"/>
+<polygon fill="#79879a" stroke="#79879a" stroke-width="1.2" points="385.97,-276.21 379.19,-276.09 384.41,-280.41 385.97,-276.21"/>
+</g>
+<!-- slutsky&#45;&gt;main -->
+<g id="edge&#45;slutsky&#45;main" class="edge">
+<title>slutsky&#45;&gt;main</title>
+<path fill="none" stroke="#79879a" stroke-width="1.2" d="M333,-239.85C333,-232.82 333,-224.56 333,-216.95"/>
+<polygon fill="#79879a" stroke="#79879a" stroke-width="1.2" points="335.24,-216.6 333,-210.2 330.76,-216.6 335.24,-216.6"/>
+</g>
+<!-- proj&#45;&gt;main -->
+<g id="edge&#45;proj&#45;main" class="edge">
+<title>proj&#45;&gt;main</title>
+<path fill="none" stroke="#79879a" stroke-width="1.2" d="M215.88,-239.85C236.95,-231.42 262.43,-221.23 284.24,-212.51"/>
+<polygon fill="#79879a" stroke="#79879a" stroke-width="1.2" points="285.17,-214.54 290.28,-210.09 283.51,-210.38 285.17,-214.54"/>
+</g>
+<!-- poisson&#45;&gt;main -->
+<g id="edge&#45;poisson&#45;main" class="edge">
+<title>poisson&#45;&gt;main</title>
+<path fill="none" stroke="#79879a" stroke-width="1.2" d="M452.32,-239.85C430.86,-231.42 404.9,-221.23 382.68,-212.51"/>
+<polygon fill="#79879a" stroke="#79879a" stroke-width="1.2" points="383.29,-210.34 376.52,-210.09 381.66,-214.51 383.29,-210.34"/>
+</g>
+<!-- main&#45;&gt;gumbel -->
+<g id="edge&#45;main&#45;gumbel" class="edge">
+<title>main&#45;&gt;gumbel</title>
+<path fill="none" stroke="#79879a" stroke-width="1.2" d="M333,-173.74C333,-150.91 333,-110.59 333,-84.86"/>
+<polygon fill="#79879a" stroke="#79879a" stroke-width="1.2" points="335.24,-84.73 333,-78.33 330.76,-84.73 335.24,-84.73"/>
+</g>
+<!-- tail&#45;&gt;zero -->
+<g id="edge&#45;tail&#45;zero" class="edge">
+<title>tail&#45;&gt;zero</title>
+<path fill="none" stroke="#79879a" stroke-width="1.2" d="M72,-173.85C72,-166.82 72,-158.56 72,-150.95"/>
+<polygon fill="#79879a" stroke="#79879a" stroke-width="1.2" points="74.24,-150.6 72,-144.2 69.76,-150.6 74.24,-150.6"/>
+</g>
+<!-- zero&#45;&gt;gumbel -->
+<g id="edge&#45;zero&#45;gumbel" class="edge">
+<title>zero&#45;&gt;gumbel</title>
+<path fill="none" stroke="#79879a" stroke-width="1.2" d="M141.6,-107.93C177.29,-99.18 220.81,-88.51 257.33,-79.56"/>
+<polygon fill="#79879a" stroke="#79879a" stroke-width="1.2" points="257.91,-81.72 263.59,-78.02 256.84,-77.37 257.91,-81.72"/>
+</g>
+<!-- void&#45;&gt;gumbel -->
+<g id="edge&#45;void&#45;gumbel" class="edge">
+<title>void&#45;&gt;gumbel</title>
+<path fill="none" stroke="#79879a" stroke-width="1.2" d="M260.53,-107.85C272.96,-99.81 287.87,-90.17 300.93,-81.73"/>
+<polygon fill="#79879a" stroke="#79879a" stroke-width="1.2" points="302.24,-83.55 306.4,-78.2 299.81,-79.79 302.24,-83.55"/>
+</g>
+<!-- scale&#45;&gt;gumbel -->
+<g id="edge&#45;scale&#45;gumbel" class="edge">
+<title>scale&#45;&gt;gumbel</title>
+<path fill="none" stroke="#79879a" stroke-width="1.2" d="M412.06,-107.85C398.38,-99.74 381.94,-90 367.61,-81.51"/>
+<polygon fill="#79879a" stroke="#79879a" stroke-width="1.2" points="368.67,-79.53 362.02,-78.2 366.39,-83.39 368.67,-79.53"/>
+</g>
+<!-- max&#45;&gt;gumbel -->
+<g id="edge&#45;max&#45;gumbel" class="edge">
+<title>max&#45;&gt;gumbel</title>
+<path fill="none" stroke="#79879a" stroke-width="1.2" d="M545.67,-107.93C505.85,-99.15 457.26,-88.42 416.58,-79.44"/>
+<polygon fill="#79879a" stroke="#79879a" stroke-width="1.2" points="416.85,-77.21 410.12,-78.02 415.89,-81.59 416.85,-77.21"/>
+</g>
+<!-- decay -->
+<g id="decay" class="node">
+<title>decay</title>
+<g id="a_decay"><a xlink:title="Cited input">
+<path fill="#eef2fb" stroke="#627ca9" stroke-width="1.1" d="M164.5,-738C164.5,-738 87.5,-738 87.5,-738 81.5,-738 75.5,-732 75.5,-726 75.5,-726 75.5,-714 75.5,-714 75.5,-708 81.5,-702 87.5,-702 87.5,-702 164.5,-702 164.5,-702 170.5,-702 176.5,-708 176.5,-714 176.5,-714 176.5,-726 176.5,-726 176.5,-732 170.5,-738 164.5,-738"/>
+<text text-anchor="start" x="95" y="-724" font-family="DejaVu Sans" font-weight="bold" font-size="10.00" fill="#304b80">Lemma 2.4</text>
+<text text-anchor="start" x="85.5" y="-712.4" font-family="DejaVu Sans" font-size="12.00" fill="#142337">Lattice decay</text>
+</a>
+</g>
+</g>
+<!-- exitZ -->
+<g id="exitZ" class="node">
+<title>exitZ</title>
+<g id="a_exitZ"><a xlink:title="Cited input">
+<path fill="#eef2fb" stroke="#627ca9" stroke-width="1.1" d="M315.5,-738C315.5,-738 204.5,-738 204.5,-738 198.5,-738 192.5,-732 192.5,-726 192.5,-726 192.5,-714 192.5,-714 192.5,-708 198.5,-702 204.5,-702 204.5,-702 315.5,-702 315.5,-702 321.5,-702 327.5,-708 327.5,-714 327.5,-714 327.5,-726 327.5,-726 327.5,-732 321.5,-738 315.5,-738"/>
+<text text-anchor="start" x="229" y="-724" font-family="DejaVu Sans" font-weight="bold" font-size="10.00" fill="#304b80">Lemma 2.5</text>
+<text text-anchor="start" x="202.5" y="-712.4" font-family="DejaVu Sans" font-size="12.00" fill="#142337">Lattice exit identity</text>
+</a>
+</g>
+</g>
+<!-- exitT -->
+<g id="exitT" class="node">
+<title>exitT</title>
+<g id="a_exitT"><a xlink:title="Cited input">
+<path fill="#eef2fb" stroke="#627ca9" stroke-width="1.1" d="M458,-738C458,-738 356,-738 356,-738 350,-738 344,-732 344,-726 344,-726 344,-714 344,-714 344,-708 350,-702 356,-702 356,-702 458,-702 458,-702 464,-702 470,-708 470,-714 470,-714 470,-726 470,-726 470,-732 464,-738 458,-738"/>
+<text text-anchor="start" x="376" y="-724" font-family="DejaVu Sans" font-weight="bold" font-size="10.00" fill="#304b80">Lemma 2.6</text>
+<text text-anchor="start" x="354" y="-712.4" font-family="DejaVu Sans" font-size="12.00" fill="#142337">Torus exit identity</text>
+</a>
+</g>
+</g>
+<!-- torus -->
+<g id="torus" class="node">
+<title>torus</title>
+<g id="a_torus"><a xlink:title="Cited input">
+<path fill="#eef2fb" stroke="#627ca9" stroke-width="1.1" d="M566,-738C566,-738 498,-738 498,-738 492,-738 486,-732 486,-726 486,-726 486,-714 486,-714 486,-708 492,-702 498,-702 498,-702 566,-702 566,-702 572,-702 578,-708 578,-714 578,-714 578,-726 578,-726 578,-732 572,-738 566,-738"/>
+<text text-anchor="start" x="501" y="-724" font-family="DejaVu Sans" font-weight="bold" font-size="10.00" fill="#304b80">Lemma 2.7</text>
+<text text-anchor="start" x="496" y="-712.4" font-family="DejaVu Sans" font-size="12.00" fill="#142337">Torus decay</text>
+</a>
+</g>
+</g>
+<!-- diagonal -->
+<g id="diagonal" class="node">
+<title>diagonal</title>
+<g id="a_diagonal"><a xlink:title="Open step">
+<path fill="#fff6e3" stroke="#c38b35" stroke-width="1.1" d="M399.5,-672C399.5,-672 266.5,-672 266.5,-672 260.5,-672 254.5,-666 254.5,-660 254.5,-660 254.5,-648 254.5,-648 254.5,-642 260.5,-636 266.5,-636 266.5,-636 399.5,-636 399.5,-636 405.5,-636 411.5,-642 411.5,-648 411.5,-648 411.5,-660 411.5,-660 411.5,-666 405.5,-672 399.5,-672"/>
+<text text-anchor="start" x="278" y="-658" font-family="DejaVu Sans" font-weight="bold" font-size="10.00" fill="#814e09">Equations (15)–(17)</text>
+<text text-anchor="start" x="264.5" y="-646.4" font-family="DejaVu Sans" font-size="12.00" fill="#142337">Diagonal variance rate</text>
+</a>
+</g>
+</g>
+<!-- rate -->
+<g id="rate" class="node">
+<title>rate</title>
+<g id="a_rate"><a xlink:title="Open step">
+<path fill="#fff6e3" stroke="#c38b35" stroke-width="1.1" d="M395,-606C395,-606 271,-606 271,-606 265,-606 259,-600 259,-594 259,-594 259,-582 259,-582 259,-576 265,-570 271,-570 271,-570 395,-570 395,-570 401,-570 407,-576 407,-582 407,-582 407,-594 407,-594 407,-600 401,-606 395,-606"/>
+<text text-anchor="start" x="295" y="-592" font-family="DejaVu Sans" font-weight="bold" font-size="10.00" fill="#814e09">Equation (18)</text>
+<text text-anchor="start" x="269" y="-580.4" font-family="DejaVu Sans" font-size="12.00" fill="#142337">Error at the threshold</text>
+</a>
+</g>
+</g>
+<!-- couple -->
+<g id="couple" class="node">
+<title>couple</title>
+<g id="a_couple"><a xlink:title="Cited input">
+<path fill="#eef2fb" stroke="#627ca9" stroke-width="1.1" d="M600,-606C600,-606 522,-606 522,-606 516,-606 510,-600 510,-594 510,-594 510,-582 510,-582 510,-576 516,-570 522,-570 522,-570 600,-570 600,-570 606,-570 612,-576 612,-582 612,-582 612,-594 612,-594 612,-600 606,-606 600,-606"/>
+<text text-anchor="start" x="530" y="-592" font-family="DejaVu Sans" font-weight="bold" font-size="10.00" fill="#304b80">Lemma 2.8</text>
+<text text-anchor="start" x="520" y="-580.4" font-family="DejaVu Sans" font-size="12.00" fill="#142337">Field coupling</text>
+</a>
+</g>
+</g>
+<!-- boundary -->
+<g id="boundary" class="node">
+<title>boundary</title>
+<g id="a_boundary"><a xlink:title="Open step">
+<path fill="#fff6e3" stroke="#c38b35" stroke-width="1.1" d="M396,-540C396,-540 270,-540 270,-540 264,-540 258,-534 258,-528 258,-528 258,-516 258,-516 258,-510 264,-504 270,-504 270,-504 396,-504 396,-504 402,-504 408,-510 408,-516 408,-516 408,-528 408,-528 408,-534 402,-540 396,-540"/>
+<text text-anchor="start" x="301" y="-526" font-family="DejaVu Sans" font-weight="bold" font-size="10.00" fill="#814e09">Section 4.1</text>
+<text text-anchor="start" x="268" y="-514.4" font-family="DejaVu Sans" font-size="12.00" fill="#142337">Boundary events A, B</text>
+</a>
+</g>
+</g>
+<!-- bulk -->
+<g id="bulk" class="node">
+<title>bulk</title>
+<g id="a_bulk"><a xlink:title="Open step">
+<path fill="#fff6e3" stroke="#c38b35" stroke-width="1.1" d="M552,-540C552,-540 462,-540 462,-540 456,-540 450,-534 450,-528 450,-528 450,-516 450,-516 450,-510 456,-504 462,-504 462,-504 552,-504 552,-504 558,-504 564,-510 564,-516 564,-516 564,-528 564,-528 564,-534 558,-540 552,-540"/>
+<text text-anchor="start" x="475" y="-526" font-family="DejaVu Sans" font-weight="bold" font-size="10.00" fill="#814e09">Section 4.1</text>
+<text text-anchor="start" x="460" y="-514.4" font-family="DejaVu Sans" font-size="12.00" fill="#142337">Interior event C</text>
+</a>
+</g>
+</g>
+<!-- events -->
+<g id="events" class="node">
+<title>events</title>
+<g id="a_events"><a xlink:title="Open result · reduction checked">
+<path fill="#eae6fa" stroke="#775dbc" stroke-width="2.2" d="M369,-474C369,-474 297,-474 297,-474 291,-474 285,-468 285,-462 285,-462 285,-450 285,-450 285,-444 291,-438 297,-438 297,-438 369,-438 369,-438 375,-438 381,-444 381,-450 381,-450 381,-462 381,-462 381,-468 375,-474 369,-474"/>
+<text text-anchor="start" x="302" y="-460" font-family="DejaVu Sans" font-weight="bold" font-size="10.00" fill="#4c348d">Lemma 4.1</text>
+<text text-anchor="start" x="295" y="-448.4" font-family="DejaVu Sans" font-size="12.00" fill="#142337">Good events</text>
+</a>
+</g>
+</g>
+<!-- cch -->
+<g id="cch" class="node">
+<title>cch</title>
+<g id="a_cch"><a xlink:title="Cited input">
+<path fill="#eef2fb" stroke="#627ca9" stroke-width="1.1" d="M257,-474C257,-474 143,-474 143,-474 137,-474 131,-468 131,-462 131,-462 131,-450 131,-450 131,-444 137,-438 143,-438 143,-438 257,-438 257,-438 263,-438 269,-444 269,-450 269,-450 269,-462 269,-462 269,-468 263,-474 257,-474"/>
+<text text-anchor="start" x="165" y="-460" font-family="DejaVu Sans" font-weight="bold" font-size="10.00" fill="#304b80">Equation (5)</text>
+<text text-anchor="start" x="141" y="-448.4" font-family="DejaVu Sans" font-size="12.00" fill="#142337">Lattice Poisson limit</text>
+</a>
+</g>
+</g>
+<!-- test -->
+<g id="test" class="node">
+<title>test</title>
+<g id="a_test"><a xlink:title="Open step">
+<path fill="#fff6e3" stroke="#c38b35" stroke-width="1.1" d="M406.5,-408C406.5,-408 259.5,-408 259.5,-408 253.5,-408 247.5,-402 247.5,-396 247.5,-396 247.5,-384 247.5,-384 247.5,-378 253.5,-372 259.5,-372 259.5,-372 406.5,-372 406.5,-372 412.5,-372 418.5,-378 418.5,-384 418.5,-384 418.5,-396 418.5,-396 418.5,-402 412.5,-408 406.5,-408"/>
+<text text-anchor="start" x="281.5" y="-394" font-family="DejaVu Sans" font-weight="bold" font-size="10.00" fill="#814e09">Equations (6)–(14)</text>
+<text text-anchor="start" x="257.5" y="-382.4" font-family="DejaVu Sans" font-size="12.00" fill="#142337">Test function comparison</text>
+</a>
+</g>
+</g>
+<!-- metric -->
+<g id="metric" class="node">
+<title>metric</title>
+<g id="a_metric"><a xlink:title="Open step">
+<path fill="#fff6e3" stroke="#c38b35" stroke-width="1.1" d="M577.5,-408C577.5,-408 446.5,-408 446.5,-408 440.5,-408 434.5,-402 434.5,-396 434.5,-396 434.5,-384 434.5,-384 434.5,-378 440.5,-372 446.5,-372 446.5,-372 577.5,-372 577.5,-372 583.5,-372 589.5,-378 589.5,-384 589.5,-384 589.5,-396 589.5,-396 589.5,-402 583.5,-408 577.5,-408"/>
+<text text-anchor="start" x="476.5" y="-394" font-family="DejaVu Sans" font-weight="bold" font-size="10.00" fill="#814e09">Sections 3–4</text>
+<text text-anchor="start" x="444.5" y="-382.4" font-family="DejaVu Sans" font-size="12.00" fill="#142337">Vague metric criterion</text>
+</a>
+</g>
+</g>
+<!-- compare -->
+<g id="compare" class="node">
+<title>compare</title>
+<g id="a_compare"><a xlink:title="Open result · reduction checked">
+<path fill="#eae6fa" stroke="#775dbc" stroke-width="2.2" d="M416,-342C416,-342 250,-342 250,-342 244,-342 238,-336 238,-330 238,-330 238,-318 238,-318 238,-312 244,-306 250,-306 250,-306 416,-306 416,-306 422,-306 428,-312 428,-318 428,-318 428,-330 428,-330 428,-336 422,-342 416,-342"/>
+<text text-anchor="start" x="302" y="-328" font-family="DejaVu Sans" font-weight="bold" font-size="10.00" fill="#4c348d">Lemma 3.1</text>
+<text text-anchor="start" x="248" y="-316.4" font-family="DejaVu Sans" font-size="12.00" fill="#142337">Coupled processes are close</text>
+</a>
+</g>
+</g>
+<!-- exist -->
+<g id="exist" class="node">
+<title>exist</title>
+<g id="a_exist"><a xlink:title="Open step">
+<path fill="#fff6e3" stroke="#c38b35" stroke-width="1.1" d="M555.5,-342C555.5,-342 456.5,-342 456.5,-342 450.5,-342 444.5,-336 444.5,-330 444.5,-330 444.5,-318 444.5,-318 444.5,-312 450.5,-306 456.5,-306 456.5,-306 555.5,-306 555.5,-306 561.5,-306 567.5,-312 567.5,-318 567.5,-318 567.5,-330 567.5,-330 567.5,-336 561.5,-342 555.5,-342"/>
+<text text-anchor="start" x="479.5" y="-328" font-family="DejaVu Sans" font-weight="bold" font-size="10.00" fill="#814e09">Section 2</text>
+<text text-anchor="start" x="454.5" y="-316.4" font-family="DejaVu Sans" font-size="12.00" fill="#142337">Lattice law exists</text>
+</a>
+</g>
+</g>
+<!-- slutsky -->
+<g id="slutsky" class="node">
+<title>slutsky</title>
+<g id="a_slutsky"><a xlink:title="Open step">
+<path fill="#fff6e3" stroke="#c38b35" stroke-width="1.1" d="M390,-276C390,-276 276,-276 276,-276 270,-276 264,-270 264,-264 264,-264 264,-252 264,-252 264,-246 270,-240 276,-240 276,-240 390,-240 390,-240 396,-240 402,-246 402,-252 402,-252 402,-264 402,-264 402,-270 396,-276 390,-276"/>
+<text text-anchor="start" x="306.5" y="-262" font-family="DejaVu Sans" font-weight="bold" font-size="10.00" fill="#814e09">Section 3</text>
+<text text-anchor="start" x="274" y="-250.4" font-family="DejaVu Sans" font-size="12.00" fill="#142337">Slutsky on the cube</text>
+</a>
+</g>
+</g>
+<!-- proj -->
+<g id="proj" class="node">
+<title>proj</title>
+<g id="a_proj"><a xlink:title="Proved step">
+<path fill="#def4ec" stroke="#2e937a" stroke-width="1.1" d="M236,-276C236,-276 110,-276 110,-276 104,-276 98,-270 98,-264 98,-264 98,-252 98,-252 98,-246 104,-240 110,-240 110,-240 236,-240 236,-240 242,-240 248,-246 248,-252 248,-252 248,-264 248,-264 248,-270 242,-276 236,-276"/>
+<text text-anchor="start" x="146.5" y="-262" font-family="DejaVu Sans" font-weight="bold" font-size="10.00" fill="#12614f">Section 3</text>
+<text text-anchor="start" x="108" y="-250.4" font-family="DejaVu Sans" font-size="12.00" fill="#142337">Continuous projection</text>
+</a>
+</g>
+</g>
+<!-- poisson -->
+<g id="poisson" class="node">
+<title>poisson</title>
+<g id="a_poisson"><a xlink:title="Open step">
+<path fill="#fff6e3" stroke="#c38b35" stroke-width="1.1" d="M562,-276C562,-276 430,-276 430,-276 424,-276 418,-270 418,-264 418,-264 418,-252 418,-252 418,-246 424,-240 430,-240 430,-240 562,-240 562,-240 568,-240 574,-246 574,-252 574,-252 574,-264 574,-264 574,-270 568,-276 562,-276"/>
+<text text-anchor="start" x="469.5" y="-262" font-family="DejaVu Sans" font-weight="bold" font-size="10.00" fill="#814e09">Section 3</text>
+<text text-anchor="start" x="428" y="-250.4" font-family="DejaVu Sans" font-size="12.00" fill="#142337">Project the Poisson law</text>
+</a>
+</g>
+</g>
+<!-- main -->
+<g id="main" class="node">
+<title>main</title>
+<g id="a_main"><a xlink:title="Open result · reduction checked">
+<path fill="#eae6fa" stroke="#775dbc" stroke-width="2.2" d="M406.5,-210C406.5,-210 259.5,-210 259.5,-210 253.5,-210 247.5,-204 247.5,-198 247.5,-198 247.5,-186 247.5,-186 247.5,-180 253.5,-174 259.5,-174 259.5,-174 406.5,-174 406.5,-174 412.5,-174 418.5,-180 418.5,-186 418.5,-186 418.5,-198 418.5,-198 418.5,-204 412.5,-210 406.5,-210"/>
+<text text-anchor="start" x="297.5" y="-196" font-family="DejaVu Sans" font-weight="bold" font-size="10.00" fill="#4c348d">Theorem 2.2</text>
+<text text-anchor="start" x="257.5" y="-184.4" font-family="DejaVu Sans" font-size="12.00" fill="#142337">Poisson limit on the torus</text>
+</a>
+</g>
+</g>
+<!-- tail -->
+<g id="tail" class="node">
+<title>tail</title>
+<g id="a_tail"><a xlink:title="Proved step">
+<path fill="#def4ec" stroke="#2e937a" stroke-width="1.1" d="M126.5,-210C126.5,-210 17.5,-210 17.5,-210 11.5,-210 5.5,-204 5.5,-198 5.5,-198 5.5,-186 5.5,-186 5.5,-180 11.5,-174 17.5,-174 17.5,-174 126.5,-174 126.5,-174 132.5,-174 138.5,-180 138.5,-186 138.5,-186 138.5,-198 138.5,-198 138.5,-204 132.5,-210 126.5,-210"/>
+<text text-anchor="start" x="40" y="-196" font-family="DejaVu Sans" font-weight="bold" font-size="10.00" fill="#12614f">Section 2.1</text>
+<text text-anchor="start" x="15.5" y="-184.4" font-family="DejaVu Sans" font-size="12.00" fill="#142337">Upper&#45;tail intensity</text>
+</a>
+</g>
+</g>
+<!-- zero -->
+<g id="zero" class="node">
+<title>zero</title>
+<g id="a_zero"><a xlink:title="Proved step">
+<path fill="#def4ec" stroke="#2e937a" stroke-width="1.1" d="M132,-144C132,-144 12,-144 12,-144 6,-144 0,-138 0,-132 0,-132 0,-120 0,-120 0,-114 6,-108 12,-108 12,-108 132,-108 132,-108 138,-108 144,-114 144,-120 144,-120 144,-132 144,-132 144,-138 138,-144 132,-144"/>
+<text text-anchor="start" x="37" y="-130" font-family="DejaVu Sans" font-weight="bold" font-size="10.00" fill="#12614f">Equation (4)</text>
+<text text-anchor="start" x="10" y="-118.4" font-family="DejaVu Sans" font-size="12.00" fill="#142337">Poisson void formula</text>
+</a>
+</g>
+</g>
+<!-- void -->
+<g id="void" class="node">
+<title>void</title>
+<g id="a_void"><a xlink:title="Open step">
+<path fill="#fff6e3" stroke="#c38b35" stroke-width="1.1" d="M295.5,-144C295.5,-144 172.5,-144 172.5,-144 166.5,-144 160.5,-138 160.5,-132 160.5,-132 160.5,-120 160.5,-120 160.5,-114 166.5,-108 172.5,-108 172.5,-108 295.5,-108 295.5,-108 301.5,-108 307.5,-114 307.5,-120 307.5,-120 307.5,-132 307.5,-132 307.5,-138 301.5,-144 295.5,-144"/>
+<text text-anchor="start" x="202" y="-130" font-family="DejaVu Sans" font-weight="bold" font-size="10.00" fill="#814e09">Section 2.1</text>
+<text text-anchor="start" x="170.5" y="-118.4" font-family="DejaVu Sans" font-size="12.00" fill="#142337">Void&#45;event continuity</text>
+</a>
+</g>
+</g>
+<!-- scale -->
+<g id="scale" class="node">
+<title>scale</title>
+<g id="a_scale"><a xlink:title="Open step">
+<path fill="#fff6e3" stroke="#c38b35" stroke-width="1.1" d="M512,-144C512,-144 370,-144 370,-144 364,-144 358,-138 358,-132 358,-132 358,-120 358,-120 358,-114 364,-108 370,-108 370,-108 512,-108 512,-108 518,-108 524,-114 524,-120 524,-120 524,-132 524,-132 524,-138 518,-144 512,-144"/>
+<text text-anchor="start" x="406" y="-130" font-family="DejaVu Sans" font-weight="bold" font-size="10.00" fill="#814e09">Equation (3)</text>
+<text text-anchor="start" x="368" y="-118.4" font-family="DejaVu Sans" font-size="12.00" fill="#142337">Eventually positive scale</text>
+</a>
+</g>
+</g>
+<!-- max -->
+<g id="max" class="node">
+<title>max</title>
+<g id="a_max"><a xlink:title="Proved step">
+<path fill="#def4ec" stroke="#2e937a" stroke-width="1.1" d="M693.5,-144C693.5,-144 552.5,-144 552.5,-144 546.5,-144 540.5,-138 540.5,-132 540.5,-132 540.5,-120 540.5,-120 540.5,-114 546.5,-108 552.5,-108 552.5,-108 693.5,-108 693.5,-108 699.5,-108 705.5,-114 705.5,-120 705.5,-120 705.5,-132 705.5,-132 705.5,-138 699.5,-144 693.5,-144"/>
+<text text-anchor="start" x="574.5" y="-130" font-family="DejaVu Sans" font-weight="bold" font-size="10.00" fill="#12614f">Equations (2)–(4)</text>
+<text text-anchor="start" x="550.5" y="-118.4" font-family="DejaVu Sans" font-size="12.00" fill="#142337">Maximum event identity</text>
+</a>
+</g>
+</g>
+<!-- gumbel -->
+<g id="gumbel" class="node">
+<title>gumbel</title>
+<g id="a_gumbel"><a xlink:title="Open result · reduction checked">
+<path fill="#eae6fa" stroke="#775dbc" stroke-width="2.2" d="M423.5,-78C423.5,-78 242.5,-78 242.5,-78 236.5,-78 230.5,-72 230.5,-66 230.5,-66 230.5,-54 230.5,-54 230.5,-48 236.5,-42 242.5,-42 242.5,-42 423.5,-42 423.5,-42 429.5,-42 435.5,-48 435.5,-54 435.5,-54 435.5,-66 435.5,-66 435.5,-72 429.5,-78 423.5,-78"/>
+<text text-anchor="start" x="296" y="-64" font-family="DejaVu Sans" font-weight="bold" font-size="10.00" fill="#4c348d">Corollary 2.3</text>
+<text text-anchor="start" x="240.5" y="-52.4" font-family="DejaVu Sans" font-size="12.00" fill="#142337">Gumbel limit for the maximum</text>
+</a>
+</g>
+</g>
+</g>
+</svg>
+
+</figure>
+<aside id="details">
+<select id="picker" aria-label="Choose a result"></select>
+<div aria-live="polite">
+<div class="row"><span id="status"></span><a id="page" target="_blank" rel="noopener"></a></div>
+<small id="reference"></small>
+<h2 id="name"></h2>
+<p id="summary"></p>
+</div>
+<div id="links"></div>
+<h3>Lean declarations</h3>
+<div id="code"></div>
+</aside>
+</main>
+<script>
+const data = {"decay": {"name": "Lattice decay", "ref": "Lemma 2.4", "kind": "input", "status": "Cited input", "needs": [], "page": 4, "note": "Lawler, Theorem 1.5.4. The boundary argument uses the upper bound away from the diagonal.", "declarations": [{"source": "def Lemma24 : Prop :=\n  ∀ (d : ℕ), 3 ≤ d → ∃ c C : ℝ, 0 < c ∧ c ≤ C ∧\n    ∀ x y : Lattice d, x ≠ y →\n      c / latticeDistance x y ^ (d - 2) ≤ latticeGreen x y ∧\n      latticeGreen x y ≤ C / latticeDistance x y ^ (d - 2)", "location": "GreenEstimates.lean · L45"}]}, "exitZ": {"name": "Lattice exit identity", "ref": "Lemma 2.5", "kind": "input", "status": "Cited input", "needs": [], "page": 4, "note": "Split the lattice Green function at the first exit from the inner box.", "declarations": [{"source": "def Lemma25 : Prop :=\n  ∀ (d : ℕ), 3 ≤ d → ∀ V : Set (Lattice d), V ⊂ Set.univ → ∀ x y,\n    latticeGreen x y = killedGreen V x y + atExit V x (fun z => latticeGreen z y)", "location": "GreenEstimates.lean · L52"}, {"source": "def killedGreen [DecidableEq R] (V : Set (Fin d → R)) (x y : Fin d → R) : ℝ :=\n  occupation V x (fun z => if z = y then 1 else 0)", "location": "GreenEstimates.lean · L29"}, {"source": "def atExit (V : Set (Fin d → R)) (x : Fin d → R) (f : (Fin d → R) → ℝ) : ℝ :=\n  ∑' k : ℕ, (killedStep V)^[k] (Vᶜ.indicator f) x", "location": "GreenEstimates.lean · L33"}]}, "exitT": {"name": "Torus exit identity", "ref": "Lemma 2.6", "kind": "input", "status": "Cited input", "needs": [], "page": 5, "note": "The zero-average kernel contributes a correction equal to the mean exit time divided by the volume.", "declarations": [{"source": "def Lemma26 : Prop :=\n  ∀ (d : ℕ), 3 ≤ d → ∀ (n : ℕ+) (U : Set (Torus d n)), U ⊂ Set.univ → ∀ x y,\n    torusGreen x y = killedGreen U x y + atExit U x (fun z => torusGreen z y) -\n      occupation U x (fun _ => 1) / ((n : ℕ) : ℝ) ^ d", "location": "GreenEstimates.lean · L57"}, {"source": "def occupation (V : Set (Fin d → R)) (x : Fin d → R) (f : (Fin d → R) → ℝ) : ℝ :=\n  ∑' k : ℕ, (killedStep V)^[k] (V.indicator f) x", "location": "GreenEstimates.lean · L26"}]}, "torus": {"name": "Torus decay", "ref": "Lemma 2.7", "kind": "input", "status": "Cited input", "needs": [], "page": 5, "note": "Use the off-diagonal graph-distance estimate at the boundary of the projected box.", "declarations": [{"source": "def Lemma27 : Prop :=\n  ∀ (d : ℕ), 3 ≤ d → ∃ c c' c'' : ℝ, 0 < c ∧ 0 < c' ∧ 0 < c'' ∧\n    ∀ (n : ℕ+) (x y : Torus d n), x ≠ y →\n      let r := ((n : ℕ) : ℝ)\n      |torusGreen x y| ≤ c * Real.log r ^ (3 * (d : ℝ) / 2) / torusDistance x y ^ (d - 2) +\n        c' * r * (r * Real.log r) ^ (d + 1) * Real.exp (-c'' * Real.log r ^ 2)", "location": "GreenEstimates.lean · L63"}, {"source": "def torusDistance {d : ℕ} {n : ℕ+} (x y : Torus d n) : ℝ :=\n  ∑ i, (min (x i - y i).val (y i - x i).val : ℕ)", "location": "GreenEstimates.lean · L41"}]}, "diagonal": {"name": "Diagonal variance rate", "ref": "Equations (15)–(17)", "kind": "open", "status": "Open step", "needs": ["decay", "exitZ", "exitT", "torus"], "page": 9, "note": "Compare the killed walks in the inner box, use translation invariance, and bound the mean exit time by a constant times n². The comparison and exit-time bound still need proofs.", "declarations": [{"source": "def DiagonalRate : Prop :=\n  ∀ (d : ℕ), 3 ≤ d → ∃ C : ℝ, 0 < C ∧ ∀ᶠ n : ℕ+ in atTop,\n    let r := ((n : ℕ) : ℝ)\n    varianceError d n ≤ C * Real.log r ^ (3 * (d : ℝ) / 2) / r ^ (d - 2)", "location": "GreenEstimates.lean · L74"}, {"source": "def varianceError (d : ℕ) (n : ℕ+) : ℝ :=\n  |torusGreen (0 : Torus d n) 0 - variance d|", "location": "GreenEstimates.lean · L70"}]}, "rate": {"name": "Error at the threshold", "ref": "Equation (18)", "kind": "open", "status": "Open step", "needs": ["diagonal"], "page": 10, "note": "The error in the diagonal variance times the squared threshold tends to zero.", "declarations": [{"source": "def VarianceAtThreshold : Prop :=\n  ∀ (d : ℕ), 3 ≤ d → ∀ δ : ℝ,\n    Tendsto (fun n => varianceError d n * threshold d n δ ^ 2) atTop (𝓝 0)", "location": "GreenEstimates.lean · L80"}, {"source": "def threshold (d : ℕ) (n : ℕ+) (z : ℝ) : ℝ := scale d n * z + centering d n", "location": "Model.lean · L75"}]}, "couple": {"name": "Field coupling", "ref": "Lemma 2.8", "kind": "input", "status": "Cited input", "needs": [], "page": 5, "note": "Abächerli supplies joint laws and a uniform exponential estimate on the interior. The estimate is a hypothesis of Lemma 4.1. The existence of the coupling is used in Lemma 3.1.", "declarations": [{"source": "def Lemma28 : Prop :=\n  ∀ (d : ℕ), 3 ≤ d → ∀ (P : TorusLaws d) (L : LatticeLaw d),\n    IsTorusGFF P → IsGFF latticeGreen L →\n    ∃ Q : JointLaws d, IsCoupling P L Q ∧ CouplingBound Q", "location": "Coupling.lean · L35"}, {"source": "def CouplingBound (Q : JointLaws d) : Prop :=\n  ∃ c₁ c₂ : ℝ, 0 < c₁ ∧ 0 < c₂ ∧ ∀ (n : ℕ+) (ε : ℝ), 0 < ε →\n    prob (Q n) {ω | ∃ x, interior x ∧ ε ≤ |ω.1 x - ω.2 (liftSite x)|} ≤\n      4 * ((n : ℕ) : ℝ) ^ d * Real.exp (-c₁ * ε ^ 2 * ((n : ℕ) : ℝ) ^ c₂)", "location": "Coupling.lean · L29"}, {"source": "def interior (x : Torus d n) : Prop :=\n  let r := ((n : ℕ) : ℝ)\n  let b := r ^ (3 / 4 : ℝ)\n  ∀ i, b < ((x i).val : ℝ) ∧ ((x i).val : ℝ) ≤ r - b", "location": "Coupling.lean · L23"}]}, "boundary": {"name": "Boundary events A, B", "ref": "Section 4.1", "kind": "open", "status": "Open step", "needs": ["rate"], "page": 10, "note": "Apply Gaussian tail bounds and a union bound to the sites outside the interior. Only the torus estimate needs (18).", "declarations": [{"source": "def BoundaryEstimate : Prop :=\n  VarianceAtThreshold →\n  ∀ (d : ℕ), 3 ≤ d → ∀ (P : TorusLaws d) (L : LatticeLaw d) (Q : JointLaws d),\n    IsTorusGFF P → IsGFF latticeGreen L → IsCoupling P L Q → ∀ δ : ℝ,\n    Tendsto (fun n => prob (Q n) (eventA d n δ)ᶜ) atTop (𝓝 0) ∧\n    Tendsto (fun n => prob (Q n) (eventB d n δ)ᶜ) atTop (𝓝 0)", "location": "Reductions.lean · L30"}, {"source": "def eventA (d : ℕ) (n : ℕ+) (δ : ℝ) : Set (PairFields d n) :=\n  {ω | ∀ x : Torus d n, ¬ interior x → mark d n (ω.1 x) ≤ δ}", "location": "Coupling.lean · L40"}, {"source": "def eventB (d : ℕ) (n : ℕ+) (δ : ℝ) : Set (PairFields d n) :=\n  {ω | ∀ x : Torus d n, ¬ interior x → mark d n (ω.2 (liftSite x)) ≤ δ}", "location": "Coupling.lean · L43"}]}, "bulk": {"name": "Interior event C", "ref": "Section 4.1", "kind": "open", "status": "Open step", "needs": ["couple"], "page": 11, "note": "Use the inequality in Lemma 2.8 at the scaled tolerance and control the normalization.", "declarations": [{"source": "def InteriorEstimate : Prop :=\n  ∀ (d : ℕ), 3 ≤ d → ∀ Q : JointLaws d, CouplingBound Q →\n    ∀ γ : ℝ, 0 < γ → γ < 1 →\n      Tendsto (fun n => prob (Q n) (eventC d n γ)ᶜ) atTop (𝓝 0)", "location": "Reductions.lean · L38"}, {"source": "def eventC (d : ℕ) (n : ℕ+) (γ : ℝ) : Set (PairFields d n) :=\n  {ω | ∀ x : Torus d n, interior x → |mark d n (ω.1 x) - mark d n (ω.2 (liftSite x))| ≤ γ}", "location": "Coupling.lean · L46"}]}, "events": {"name": "Good events", "ref": "Lemma 4.1", "kind": "reduction", "status": "Open result · reduction checked", "needs": ["boundary", "bulk"], "page": 7, "note": "Lean combines the three probability estimates conditional on the threshold error and the two estimates.", "declarations": [{"source": "def Lemma41 : Prop :=\n  ∀ (d : ℕ), 3 ≤ d → ∀ (P : TorusLaws d) (L : LatticeLaw d) (Q : JointLaws d),\n    IsTorusGFF P → IsGFF latticeGreen L → IsCoupling P L Q → CouplingBound Q → GoodEvents Q", "location": "Coupling.lean · L57"}, {"source": "def GoodEvents (Q : JointLaws d) : Prop :=\n  ∀ δ γ : ℝ, 0 < γ → γ < 1 →\n    Tendsto (fun n => prob (Q n) (eventA d n δ)ᶜ) atTop (𝓝 0) ∧\n    Tendsto (fun n => prob (Q n) (eventB d n δ)ᶜ) atTop (𝓝 0) ∧\n    Tendsto (fun n => prob (Q n) (eventC d n γ)ᶜ) atTop (𝓝 0)", "location": "Coupling.lean · L50"}, {"source": "theorem lemma41_of_estimates (rate : VarianceAtThreshold) (boundary : BoundaryEstimate)\n    (bulk : InteriorEstimate) : Lemma41 := by\n  intro d hd P L Q hP hL hQ bound δ γ hγ hγ'\n  obtain ⟨ha, hb⟩ := boundary rate d hd P L Q hP hL hQ δ\n  exact ⟨ha, hb, bulk d hd Q bound γ hγ hγ'⟩", "location": "Reductions.lean · L43"}]}, "cch": {"name": "Lattice Poisson limit", "ref": "Equation (5)", "kind": "input", "status": "Cited input", "needs": [], "page": 5, "note": "Chiarini, Cipriani and Hazra (2015). The lattice limit controls high counts in (13) and supplies the limit for Slutsky’s theorem.", "declarations": [{"source": "def Equation5 : Prop :=\n  ∀ (d : ℕ), 3 ≤ d → ∀ L : LatticeLaw d, IsGFF latticeGreen L →\n    ∃ η, BoxLimit L η", "location": "Comparison.lean · L57"}, {"source": "def BoxLimit (L : LatticeLaw d) (η : ProbabilityMeasure (BoxProcess d)) : Prop :=\n  IsPoisson (boxIntensity d) η ∧ Tendsto (fun n => L.map (zeta n)) atTop (𝓝 η)", "location": "Comparison.lean · L53"}, {"source": "def zeta (n : ℕ+) (φ : Lattice d → ℝ) : BoxProcess d :=\n  PointMeasure.atoms (fun x : Torus d n =>\n    (cubePosition x, (mark d n (φ (liftSite x)) : WithTop ℝ)))", "location": "Comparison.lean · L38"}]}, "test": {"name": "Test function comparison", "ref": "Equations (6)–(14)", "kind": "open", "status": "Open step", "needs": ["events", "cch"], "page": 7, "note": "On the good events, use the Lipschitz bound times a high-point count. Apply Portmanteau and send the tolerance to zero.", "declarations": [{"source": "def TestComparison (Q : JointLaws d) : Prop :=\n  ∀ g : Test d, IsTest g → ∀ ε : ℝ, 0 < ε →\n    Tendsto (fun n => prob (Q n) {ω |\n      ε ≤ |(etaTilde ω.1).eval g - (zeta n ω.2).eval g|}) atTop (𝓝 0)", "location": "Comparison.lean · L68"}, {"source": "def TestEstimate : Prop :=\n  ∀ (d : ℕ), 3 ≤ d → ∀ (P : TorusLaws d) (L : LatticeLaw d) (Q : JointLaws d),\n    IsCoupling P L Q → GoodEvents Q → (∃ η, BoxLimit L η) → TestComparison Q", "location": "Reductions.lean · L50"}, {"source": "def IsTest (g : Test d) : Prop :=\n  (∀ p, 0 ≤ g p) ∧\n  (∃ δ : ℝ, ∀ (u : Cube d) (z : ℝ), z ≤ δ → g (u, z) = 0) ∧\n  (∃ K : ℝ, 0 ≤ K ∧ ∀ (u : Cube d) (z w : ℝ), |g (u, z) - g (u, w)| ≤ K * |z - w|)", "location": "Comparison.lean · L62"}]}, "metric": {"name": "Vague metric criterion", "ref": "Sections 3–4", "kind": "open", "status": "Open step", "needs": [], "page": 5, "note": "Construct a countable determining family as in Resnick. Truncate the metric series to pass from individual tests to convergence in probability.", "declarations": [{"source": "def VagueCriterion : Prop :=\n  ∀ (d : ℕ), 3 ≤ d → ∀ Q : JointLaws d, TestComparison Q → CloseInProbability Q", "location": "Reductions.lean · L55"}, {"source": "def MetrizesVague (h : ℕ → Test d) : Prop :=\n  (∀ i, IsTest (h i)) ∧ ∃ m : MetricSpace (BoxProcess d),\n    m.toUniformSpace.toTopologicalSpace = inferInstanceAs (TopologicalSpace (BoxProcess d)) ∧\n    (∀ μ ν, m.dist μ ν = rho h μ ν)", "location": "Comparison.lean · L79"}, {"source": "def rho (h : ℕ → Test d) (μ ν : BoxProcess d) : ℝ :=\n  ∑' i : ℕ, (1 / 2 : ℝ) ^ (i + 1) * min |μ.eval (h i) - ν.eval (h i)| 1", "location": "Comparison.lean · L74"}]}, "compare": {"name": "Coupled processes are close", "ref": "Lemma 3.1", "kind": "reduction", "status": "Open result · reduction checked", "needs": ["couple", "test", "metric"], "page": 6, "note": "The checked implication chooses the coupling from Lemma 2.8 and combines Lemma 4.1, (5), the test estimate and the metric criterion.", "declarations": [{"source": "def Lemma31 : Prop :=\n  ∀ (d : ℕ), 3 ≤ d → ∀ (P : TorusLaws d) (L : LatticeLaw d),\n    IsTorusGFF P → IsGFF latticeGreen L →\n    ∃ Q : JointLaws d, IsCoupling P L Q ∧ CloseInProbability Q", "location": "Comparison.lean · L90"}, {"source": "def CloseInProbability (Q : JointLaws d) : Prop :=\n  ∃ h : ℕ → Test d, MetrizesVague h ∧ ∀ ε : ℝ, 0 < ε →\n    Tendsto (fun n => prob (Q n) {ω | ε ≤ rho h (etaTilde ω.1) (zeta n ω.2)})\n      atTop (𝓝 0)", "location": "Comparison.lean · L84"}, {"source": "theorem lemma31_of_comparison (coupling : Lemma28) (events : Lemma41)\n    (lattice : Equation5) (test : TestEstimate) (criterion : VagueCriterion) : Lemma31 := by\n  intro d hd P L hP hL\n  obtain ⟨Q, hQ, bound⟩ := coupling d hd P L hP hL\n  have good := events d hd P L Q hP hL hQ bound\n  exact ⟨Q, hQ, criterion d hd Q (test d hd P L Q hQ good (lattice d hd L hL))⟩", "location": "Reductions.lean · L58"}]}, "exist": {"name": "Lattice law exists", "ref": "Section 2", "kind": "open", "status": "Open step", "needs": [], "page": 3, "note": "The torus theorem quantifies over torus laws. To invoke the lattice theorem one must supply an infinite-volume Gaussian law.", "declarations": [{"source": "def LatticeExistence : Prop :=\n  ∀ (d : ℕ), 3 ≤ d → ∃ L : LatticeLaw d, IsGFF latticeGreen L", "location": "Reductions.lean · L22"}, {"source": "structure IsGFF {S : Type} (G : S → S → ℝ) (P : ProbabilityMeasure (S → ℝ)) : Prop where\n  gaussian : IsGaussianProcess (fun x ω => ω x) (P : Measure (S → ℝ))\n  centered : ∀ x : S, (∫ ω, ω x ∂(P : Measure (S → ℝ))) = 0\n  covariance : ∀ x y : S, (∫ ω, ω x * ω y ∂(P : Measure (S → ℝ))) = G x y", "location": "Model.lean · L53"}]}, "slutsky": {"name": "Slutsky on the cube", "ref": "Section 3", "kind": "open", "status": "Open step", "needs": ["compare", "cch", "exist"], "page": 6, "note": "Apply Slutsky’s theorem to the joint laws, whose sample spaces vary with n.", "declarations": [{"source": "def SlutskyStep : Prop :=\n  ∀ (d : ℕ), 3 ≤ d → ∀ (P : TorusLaws d) (L : LatticeLaw d) (Q : JointLaws d),\n    IsCoupling P L Q → CloseInProbability Q → ∀ η, BoxLimit L η →\n      Tendsto (fun n => (P n).map etaTilde) atTop (𝓝 η)", "location": "Reductions.lean · L66"}, {"source": "def etaTilde (ψ : Torus d n → ℝ) : BoxProcess d :=\n  PointMeasure.atoms (fun x => (cubePosition x, (mark d n (ψ x) : WithTop ℝ)))", "location": "Comparison.lean · L35"}]}, "proj": {"name": "Continuous projection", "ref": "Section 3", "kind": "checked", "status": "Proved step", "needs": [], "page": 6, "note": "Lean proves continuity of the pushforward, its action on the finite processes, and transfer of weak convergence by continuous mapping.", "declarations": [{"source": "theorem project_limit (P : TorusLaws d) (η : ProbabilityMeasure (BoxProcess d))\n    (h : Tendsto (fun n => (P n).map etaTilde) atTop (𝓝 η)) :\n    Tendsto (fun n => (P n).map eta) atTop (𝓝 (η.map projectPoints)) := by\n  have hmap := ProbabilityMeasure.tendsto_map_of_tendsto_of_continuous _ _ h continuous_projectPoints\n  apply hmap.congr'\n  filter_upwards with n\n  apply Subtype.ext\n  change Measure.map projectPoints (Measure.map etaTilde (P n : Measure (Torus d n → ℝ))) =\n    Measure.map eta (P n : Measure (Torus d n → ℝ))\n  rw [Measure.map_map continuous_projectPoints.measurable continuous_etaTilde.measurable]\n  exact congrArg (fun f => Measure.map f (P n : Measure (Torus d n → ℝ))) (funext projectPoints_etaTilde)", "location": "Projection.lean · L80"}, {"source": "theorem continuous_projectPoints : Continuous (projectPoints (d := d)) := by\n  apply continuous_induced_rng.mpr\n  apply continuous_pi\n  intro f\n  change Continuous (fun ν : BoxProcess d => ∫ x, f x ∂(ν.μ.map project))\n  have h : (fun ν : BoxProcess d => ∫ x, f x ∂(ν.μ.map project)) =\n      (fun ν : BoxProcess d => ν.eval (f.comp (projectMap d))) := by\n    funext ν\n    exact integral_map proper_project.continuous.measurable.aemeasurable\n      f.continuous.aestronglyMeasurable\n  rw [h]\n  have he : Continuous (fun ν : BoxProcess d => ν.eval) := continuous_induced_dom\n  exact (continuous_apply (f.comp (projectMap d))).comp he", "location": "Projection.lean · L53"}, {"source": "theorem projectPoints_etaTilde (ψ : Torus d n → ℝ) :\n    projectPoints (etaTilde ψ) = eta ψ := by\n  have ext : ∀ μ ν : PointMeasure (E d), μ.μ = ν.μ → μ = ν := by\n    rintro ⟨_, _, _⟩ ⟨_, _, _⟩ h\n    cases h\n    rfl\n  apply ext\n  change Measure.map project (∑ x, Measure.dirac (cubePosition x, (mark d n (ψ x) : WithTop ℝ))) = _\n  rw [Measure.map_finset_sum proper_project.continuous.measurable.aemeasurable]\n  simp only [Measure.map_dirac, project_position]\n  rfl", "location": "Projection.lean · L67"}, {"source": "def projectPoints (ν : BoxProcess d) : PointMeasure (E d) where\n  μ := ν.μ.map project\n  locallyFinite := by\n    have : IsLocallyFiniteMeasure ν.μ := ν.locallyFinite\n    constructor\n    intro p\n    obtain ⟨a, ha⟩ := exists_lt p.2\n    refine ⟨Set.univ ×ˢ Set.Ici a, prod_mem_nhds Filter.univ_mem (Ici_mem_nhds ha), ?_⟩\n    rw [Measure.map_apply proper_project.continuous.measurable\n      (MeasurableSet.univ.prod measurableSet_Ici)]\n    rw [← Set.Icc_top]\n    exact (proper_project.isCompact_preimage (isCompact_univ.prod isCompact_Icc)).measure_lt_top\n  counting := by\n    obtain ⟨ι, hι, x, hx⟩ := ν.counting\n    refine ⟨ι, hι, project ∘ x, ?_⟩\n    rw [hx, Measure.map_sum proper_project.continuous.measurable.aemeasurable]\n    simp only [Measure.map_dirac, Function.comp_apply]", "location": "Projection.lean · L25"}, {"source": "def project (p : BoxE d) : E d := (fun i => ((p.1 i : ℝ) : UnitAddCircle), p.2)", "location": "Comparison.lean · L27"}]}, "poisson": {"name": "Project the Poisson law", "ref": "Section 3", "kind": "open", "status": "Open step", "needs": [], "page": 6, "note": "Identify the projected intensity and verify the joint count law under projection.", "declarations": [{"source": "def ProjectPoisson : Prop :=\n  ∀ (d : ℕ) (η : ProbabilityMeasure (BoxProcess d)), IsPoisson (boxIntensity d) η →\n    IsPoisson (intensity d) (η.map projectPoints)", "location": "Reductions.lean · L72"}, {"source": "def boxIntensity (d : ℕ) : Measure (BoxE d) :=\n  (volume : Measure (Cube d)).prod heightIntensity", "location": "Comparison.lean · L32"}, {"source": "def intensity (d : ℕ) : Measure (E d) :=\n  (volume : Measure (Space d)).prod heightIntensity", "location": "Main.lean · L26"}]}, "main": {"name": "Poisson limit on the torus", "ref": "Theorem 2.2", "kind": "reduction", "status": "Open result · reduction checked", "needs": ["proj", "slutsky", "poisson"], "page": 3, "note": "The main convergence statement remains open. Lean checks the reduction from the lattice law, (5), Lemma 3.1, Slutsky and the projected Poisson law.", "declarations": [{"source": "def Theorem22 : Prop :=\n  ∀ (d : ℕ), 3 ≤ d → ∀ P : TorusLaws d, IsTorusGFF P →\n    ∃ η : ProbabilityMeasure (PointMeasure (E d)),\n      IsPoisson (intensity d) η ∧\n      Tendsto (fun n => (P n).map eta) atTop (𝓝 η)", "location": "Main.lean · L42"}, {"source": "theorem theorem22_of_comparison (existsLaw : LatticeExistence) (lattice : Equation5)\n    (comparison : Lemma31) (slutsky : SlutskyStep) (push : ProjectPoisson) : Theorem22 := by\n  intro d hd P hP\n  obtain ⟨L, hL⟩ := existsLaw d hd\n  obtain ⟨η, hη⟩ := lattice d hd L hL\n  obtain ⟨Q, hQ, close⟩ := comparison d hd P L hP hL\n  exact ⟨η.map projectPoints, push d η hη.1,\n    project_limit P η (slutsky d hd P L Q hQ close η hη)⟩", "location": "Reductions.lean · L76"}, {"source": "def eta (ψ : Torus d n → ℝ) : PointMeasure (E d) :=\n  PointMeasure.atoms (fun x => (position x, (mark d n (ψ x) : WithTop ℝ)))", "location": "Main.lean · L33"}, {"source": "def IsPoisson {E : Type} [MeasurableSpace E] [TopologicalSpace E]\n    (Λ : Measure E) (P : ProbabilityMeasure (PointMeasure E)) : Prop :=\n  ∀ (k : ℕ) (A : Fin k → Set E), (∀ i, MeasurableSet (A i)) →\n    (∀ i, Λ (A i) < ∞) → Pairwise (fun i j => Disjoint (A i) (A j)) →\n    ∀ m : Fin k → ℕ,\n      prob P {ν | ∀ i, ν.μ (A i) = (m i : ℝ≥0∞)} =\n        ∏ i, Real.exp (-(Λ.real (A i))) * Λ.real (A i) ^ m i / ((m i).factorial : ℝ)", "location": "PointMeasures.lean · L75"}]}, "tail": {"name": "Upper-tail intensity", "ref": "Section 2.1", "kind": "checked", "status": "Proved step", "needs": [], "page": 3, "note": "The spatial factor has mass one and the height integral above z is exp(−z).", "declarations": [{"source": "theorem intensity_upperTail (d : ℕ) (z : ℝ) :\n    intensity d (upperTail d z) = ENNReal.ofReal (Real.exp (-z)) := by\n  have : SFinite heightIntensity := by unfold heightIntensity; infer_instance\n  rw [intensity, upperTail, Measure.prod_prod, heightIntensity_Ioi]\n  have h : (volume : Measure (Space d)) Set.univ = 1 := by\n    change (Measure.pi (fun _ : Fin d => (volume : Measure UnitAddCircle))) Set.univ = 1\n    rw [Measure.pi_univ]\n    simp [UnitAddCircle, AddCircle.measure_univ]\n  rw [h, one_mul]", "location": "Maxima.lean · L45"}, {"source": "theorem heightIntensity_Ioi (z : ℝ) :\n    heightIntensity (Set.Ioi (z : WithTop ℝ)) = ENNReal.ofReal (Real.exp (-z)) := by\n  rw [heightIntensity, Measure.map_apply WithTop.measurable_coe measurableSet_Ioi,\n    show (fun x : ℝ => (x : WithTop ℝ)) ⁻¹' Set.Ioi (z : WithTop ℝ) = Set.Ioi z from\n      Set.ext fun _ => WithTop.coe_lt_coe,\n    withDensity_apply _ measurableSet_Ioi,\n    ← ofReal_integral_eq_lintegral_ofReal (integrableOn_exp_neg_Ioi z)\n      (ae_of_all _ (fun x => (Real.exp_pos (-x)).le)),\n    integral_exp_neg_Ioi]", "location": "Maxima.lean · L35"}, {"source": "def upperTail (d : ℕ) (z : ℝ) : Set (E d) := Set.univ ×ˢ Set.Ioi (z : WithTop ℝ)", "location": "Maxima.lean · L17"}]}, "zero": {"name": "Poisson void formula", "ref": "Equation (4)", "kind": "checked", "status": "Proved step", "needs": ["tail"], "page": 4, "note": "Specializing the Poisson count formula to zero gives the standard Gumbel distribution function.", "declarations": [{"source": "theorem poisson_noExceedance {P : ProbabilityMeasure (PointMeasure (E d))}\n    (hP : IsPoisson (intensity d) P) (z : ℝ) :\n    prob P (noExceedance d z) = Real.exp (-Real.exp (-z)) := by\n  have h := hP 1 (fun _ => upperTail d z) (fun _ => measurableSet_upperTail d z)\n    (fun _ => by rw [intensity_upperTail]; exact ENNReal.ofReal_lt_top)\n    (fun i j hij => (hij (Subsingleton.elim i j)).elim) (fun _ => 0)\n  simpa [Fin.forall_fin_one, Fin.prod_univ_one, noExceedance, measureReal_def,\n    intensity_upperTail, ENNReal.toReal_ofReal (Real.exp_pos _).le] using h", "location": "Maxima.lean · L56"}, {"source": "def noExceedance (d : ℕ) (z : ℝ) : Set (PointMeasure (E d)) :=\n  {ν | ν.μ (upperTail d z) = 0}", "location": "Maxima.lean · L19"}]}, "void": {"name": "Void-event continuity", "ref": "Section 2.1", "kind": "open", "status": "Open step", "needs": [], "page": 4, "note": "Prove measurability and convergence of void probabilities. The boundary at height z has zero limiting intensity.", "declarations": [{"source": "def VoidContinuity : Prop :=\n  ∀ (d : ℕ) (z : ℝ), MeasurableSet (noExceedance d z) ∧\n    ∀ (P : ℕ+ → ProbabilityMeasure (PointMeasure (E d))) (η : ProbabilityMeasure (PointMeasure (E d))),\n      IsPoisson (intensity d) η → Tendsto P atTop (𝓝 η) →\n      Tendsto (fun n => prob (P n) (noExceedance d z)) atTop (𝓝 (prob η (noExceedance d z)))", "location": "Maxima.lean · L70"}]}, "scale": {"name": "Eventually positive scale", "ref": "Equation (3)", "kind": "open", "status": "Open step", "needs": [], "page": 3, "note": "Establish positivity of the lattice variance and eventual positivity of the centering.", "declarations": [{"source": "def EventuallyPositiveScale : Prop :=\n  ∀ (d : ℕ), 3 ≤ d → ∀ᶠ n : ℕ+ in atTop, 0 < scale d n", "location": "Maxima.lean · L66"}, {"source": "def scale (d : ℕ) (n : ℕ+) : ℝ := variance d / centering d n", "location": "Model.lean · L71"}, {"source": "def centering (d : ℕ) (n : ℕ+) : ℝ :=\n  let N : ℝ := ((n : ℕ) : ℝ) ^ d\n  Real.sqrt (variance d) * (Real.sqrt (2 * Real.log N) -\n    (Real.log (Real.log N) + Real.log (4 * Real.pi)) / (2 * Real.sqrt (2 * Real.log N)))", "location": "Model.lean · L66"}, {"source": "def variance (d : ℕ) := latticeGreen (0 : Lattice d) 0", "location": "Model.lean · L63"}]}, "max": {"name": "Maximum event identity", "ref": "Equations (2)–(4)", "kind": "checked", "status": "Proved step", "needs": [], "page": 4, "note": "For any positive scale the preimage of the void event is exactly the event that every field value is at most the threshold.", "declarations": [{"source": "theorem eta_preimage_noExceedance (z : ℝ) (ha : 0 < scale d n) :\n    eta ⁻¹' noExceedance d z = maxAtMost d n (threshold d n z) := by\n  ext ψ\n  change (∑ x, Measure.dirac (position x, (mark d n (ψ x) : WithTop ℝ)))\n    (upperTail d z) = 0 ↔ ∀ x, ψ x ≤ threshold d n z\n  rw [sum_apply, Finset.sum_eq_zero_iff_of_nonneg (fun _ _ => zero_le)]\n  simp only [Finset.mem_univ, forall_const, dirac_eq_zero_iff_notMem (measurableSet_upperTail d z)]\n  simp [upperTail, mark, threshold, div_le_iff₀ ha, mul_comm z]", "location": "Maxima.lean · L26"}, {"source": "def maxAtMost (d : ℕ) (n : ℕ+) (u : ℝ) : Set (Torus d n → ℝ) :=\n  {ψ | ∀ x, ψ x ≤ u}", "location": "Main.lean · L49"}]}, "gumbel": {"name": "Gumbel limit for the maximum", "ref": "Corollary 2.3", "kind": "reduction", "status": "Open result · reduction checked", "needs": ["zero", "void", "main", "scale", "max"], "page": 4, "note": "The conclusion remains open. Lean checks the implication from Theorem 2.2, eventual positivity of the scale and the continuity-set step.", "declarations": [{"source": "def Corollary23 : Prop :=\n  ∀ (d : ℕ), 3 ≤ d → ∀ P : TorusLaws d, IsTorusGFF P → ∀ z : ℝ,\n    Tendsto (fun n => prob (P n) (maxAtMost d n (threshold d n z)))\n      atTop (𝓝 (Real.exp (-Real.exp (-z))))", "location": "Main.lean · L53"}, {"source": "theorem corollary23_of_theorem22 (main : Theorem22) (pos : EventuallyPositiveScale)\n    (void : VoidContinuity) : Corollary23 := by\n  intro d hd P hP z\n  obtain ⟨η, hη, hlim⟩ := main d hd P hP\n  obtain ⟨hmeas, hvoid⟩ := void d z\n  have h := hvoid (fun n => (P n).map eta) η hη hlim\n  rw [poisson_noExceedance hη z] at h\n  apply h.congr'\n  filter_upwards [pos d hd] with n hn\n  unfold prob\n  simp only [measureReal_def, ProbabilityMeasure.toMeasure_map,\n    Measure.map_apply continuous_eta.measurable hmeas, eta_preimage_noExceedance z hn]", "location": "Maxima.lean · L77"}]}};
+const element = id => document.getElementById(id);
+const panel = element('details');
+const picker = element('picker');
+function pick(key) {
+  if (location.hash !== '#' + key) history.pushState(null,'','#' + key);
+  render(key);
+  if (matchMedia('(max-width:1040px)').matches) panel.scrollIntoView({block:'start'});
+}
+function links(title, keys) {
+  if (!keys.length) return;
+  const h = document.createElement('h3');
+  h.textContent = title;
+  const nav = document.createElement('nav');
+  nav.setAttribute('aria-label', title);
+  for (const key of keys) {
+    const a = document.createElement('a');
+    a.href = '#' + key;
+    a.textContent = data[key].name;
+    a.onclick = e => {e.preventDefault();pick(key)};
+    nav.append(a);
+  }
+  element('links').append(h, nav);
+}
+function render(key) {
+  if (!Object.hasOwn(data,key)) key = 'main';
+  const item = data[key];
+  picker.value = key;
+  for (const id of Object.keys(data)) {
+    element(id).classList.toggle('selected', id === key);
+    element(id).setAttribute('aria-pressed', id === key);
+  }
+  for (const edge of document.querySelectorAll('.edge')) {
+    const [,from,to] = edge.id.split('-');
+    edge.classList.toggle('incoming',to === key);
+    edge.classList.toggle('outgoing',from === key);
+  }
+  element('page').href = 'https://arxiv.org/pdf/1808.03500v1#page=' + item.page;
+  element('page').textContent = 'Paper p. ' + item.page + '';
+  element('status').className = item.kind;
+  for (const [id,value] of Object.entries({status:item.status, reference:item.ref, name:item.name, summary:item.note}))
+    element(id).textContent = value;
+  element('links').replaceChildren();
+  links('Depends on',item.needs);
+  links('Used by',Object.keys(data).filter(k => data[k].needs.includes(key)));
+  element('code').replaceChildren();
+  item.declarations.forEach(({location,source},i) => {
+    const d = document.createElement('details');
+    d.open = i === 0;
+    const label = document.createElement('summary');
+    label.textContent = source.split(/\s+/)[1];
+    const file = document.createElement('small');
+    file.textContent = location;
+    label.append(file);
+    const pre = document.createElement('pre');
+    pre.textContent = source;
+    d.append(label,pre);
+    element('code').append(d);
+  });
+  panel.scrollTop = 0;
+}
+for (const [key, {name,ref,status}] of Object.entries(data)) {
+  const g = element(key);
+  g.setAttribute('role','button');
+  g.setAttribute('tabindex','0');
+  g.setAttribute('aria-label',ref + ' · ' + name + ' · ' + status);
+  g.querySelector('title').textContent = name;
+  g.onclick = () => pick(key);
+  g.onkeydown = e => {
+    if (e.key === 'Enter' || e.key === ' ') {e.preventDefault();pick(key)}
+  };
+  picker.add(new Option(ref + ' · ' + name, key));
+}
+picker.onchange = () => pick(picker.value);
+window.addEventListener('hashchange', () => render(location.hash.slice(1)));
+render(location.hash.slice(1));
+</script>
+</body>
+</html>

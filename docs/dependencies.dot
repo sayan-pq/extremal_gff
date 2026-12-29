@@ -1,0 +1,64 @@
+digraph proof {
+  graph [rankdir=TB bgcolor="#ffffff" pad=0.22 nodesep=0.22 ranksep=0.42 splines=spline outputorder=edgesfirst fontname="DejaVu Sans"];
+  node [shape=box style="rounded,filled" penwidth=1.15 margin="0.14,0.10" fontname="DejaVu Sans" fontsize=12 fontcolor="#142337"];
+  edge [color="#79879a" penwidth=1.2 arrowsize=0.64];
+  labelloc=b; fontsize=11; label=<<TABLE BORDER="0" CELLBORDER="0" CELLPADDING="6" CELLSPACING="5"><TR><TD BGCOLOR="#eef2fb"><FONT COLOR="#304b80">Cited input</FONT></TD><TD BGCOLOR="#fff6e3"><FONT COLOR="#814e09">Open step</FONT></TD><TD BGCOLOR="#eae6fa"><FONT COLOR="#4c348d">Open result · reduction checked</FONT></TD><TD BGCOLOR="#def4ec"><FONT COLOR="#12614f">Proved step</FONT></TD></TR></TABLE>>;
+  decay [ id="decay" label=<<FONT COLOR="#304b80" POINT-SIZE="10"><B>Lemma 2.4</B></FONT><BR/><FONT POINT-SIZE="12">Lattice decay</FONT>> fillcolor="#eef2fb" color="#627ca9" penwidth=1.1 tooltip="Cited input"];
+  exitZ [ id="exitZ" label=<<FONT COLOR="#304b80" POINT-SIZE="10"><B>Lemma 2.5</B></FONT><BR/><FONT POINT-SIZE="12">Lattice exit identity</FONT>> fillcolor="#eef2fb" color="#627ca9" penwidth=1.1 tooltip="Cited input"];
+  exitT [ id="exitT" label=<<FONT COLOR="#304b80" POINT-SIZE="10"><B>Lemma 2.6</B></FONT><BR/><FONT POINT-SIZE="12">Torus exit identity</FONT>> fillcolor="#eef2fb" color="#627ca9" penwidth=1.1 tooltip="Cited input"];
+  torus [ id="torus" label=<<FONT COLOR="#304b80" POINT-SIZE="10"><B>Lemma 2.7</B></FONT><BR/><FONT POINT-SIZE="12">Torus decay</FONT>> fillcolor="#eef2fb" color="#627ca9" penwidth=1.1 tooltip="Cited input"];
+  diagonal [ id="diagonal" label=<<FONT COLOR="#814e09" POINT-SIZE="10"><B>Equations (15)–(17)</B></FONT><BR/><FONT POINT-SIZE="12">Diagonal variance rate</FONT>> fillcolor="#fff6e3" color="#c38b35" penwidth=1.1 tooltip="Open step"];
+  rate [ id="rate" label=<<FONT COLOR="#814e09" POINT-SIZE="10"><B>Equation (18)</B></FONT><BR/><FONT POINT-SIZE="12">Error at the threshold</FONT>> fillcolor="#fff6e3" color="#c38b35" penwidth=1.1 tooltip="Open step"];
+  couple [ id="couple" label=<<FONT COLOR="#304b80" POINT-SIZE="10"><B>Lemma 2.8</B></FONT><BR/><FONT POINT-SIZE="12">Field coupling</FONT>> fillcolor="#eef2fb" color="#627ca9" penwidth=1.1 tooltip="Cited input"];
+  boundary [ id="boundary" label=<<FONT COLOR="#814e09" POINT-SIZE="10"><B>Section 4.1</B></FONT><BR/><FONT POINT-SIZE="12">Boundary events A, B</FONT>> fillcolor="#fff6e3" color="#c38b35" penwidth=1.1 tooltip="Open step"];
+  bulk [ id="bulk" label=<<FONT COLOR="#814e09" POINT-SIZE="10"><B>Section 4.1</B></FONT><BR/><FONT POINT-SIZE="12">Interior event C</FONT>> fillcolor="#fff6e3" color="#c38b35" penwidth=1.1 tooltip="Open step"];
+  events [ id="events" label=<<FONT COLOR="#4c348d" POINT-SIZE="10"><B>Lemma 4.1</B></FONT><BR/><FONT POINT-SIZE="12">Good events</FONT>> fillcolor="#eae6fa" color="#775dbc" penwidth=2.2 tooltip="Open result · reduction checked"];
+  cch [ id="cch" label=<<FONT COLOR="#304b80" POINT-SIZE="10"><B>Equation (5)</B></FONT><BR/><FONT POINT-SIZE="12">Lattice Poisson limit</FONT>> fillcolor="#eef2fb" color="#627ca9" penwidth=1.1 tooltip="Cited input"];
+  test [ id="test" label=<<FONT COLOR="#814e09" POINT-SIZE="10"><B>Equations (6)–(14)</B></FONT><BR/><FONT POINT-SIZE="12">Test function comparison</FONT>> fillcolor="#fff6e3" color="#c38b35" penwidth=1.1 tooltip="Open step"];
+  metric [ id="metric" label=<<FONT COLOR="#814e09" POINT-SIZE="10"><B>Sections 3–4</B></FONT><BR/><FONT POINT-SIZE="12">Vague metric criterion</FONT>> fillcolor="#fff6e3" color="#c38b35" penwidth=1.1 tooltip="Open step"];
+  compare [ id="compare" label=<<FONT COLOR="#4c348d" POINT-SIZE="10"><B>Lemma 3.1</B></FONT><BR/><FONT POINT-SIZE="12">Coupled processes are close</FONT>> fillcolor="#eae6fa" color="#775dbc" penwidth=2.2 tooltip="Open result · reduction checked"];
+  exist [ id="exist" label=<<FONT COLOR="#814e09" POINT-SIZE="10"><B>Section 2</B></FONT><BR/><FONT POINT-SIZE="12">Lattice law exists</FONT>> fillcolor="#fff6e3" color="#c38b35" penwidth=1.1 tooltip="Open step"];
+  slutsky [ id="slutsky" label=<<FONT COLOR="#814e09" POINT-SIZE="10"><B>Section 3</B></FONT><BR/><FONT POINT-SIZE="12">Slutsky on the cube</FONT>> fillcolor="#fff6e3" color="#c38b35" penwidth=1.1 tooltip="Open step"];
+  proj [ id="proj" label=<<FONT COLOR="#12614f" POINT-SIZE="10"><B>Section 3</B></FONT><BR/><FONT POINT-SIZE="12">Continuous projection</FONT>> fillcolor="#def4ec" color="#2e937a" penwidth=1.1 tooltip="Proved step"];
+  poisson [ id="poisson" label=<<FONT COLOR="#814e09" POINT-SIZE="10"><B>Section 3</B></FONT><BR/><FONT POINT-SIZE="12">Project the Poisson law</FONT>> fillcolor="#fff6e3" color="#c38b35" penwidth=1.1 tooltip="Open step"];
+  main [ordering=in id="main" label=<<FONT COLOR="#4c348d" POINT-SIZE="10"><B>Theorem 2.2</B></FONT><BR/><FONT POINT-SIZE="12">Poisson limit on the torus</FONT>> fillcolor="#eae6fa" color="#775dbc" penwidth=2.2 tooltip="Open result · reduction checked"];
+  tail [ id="tail" label=<<FONT COLOR="#12614f" POINT-SIZE="10"><B>Section 2.1</B></FONT><BR/><FONT POINT-SIZE="12">Upper-tail intensity</FONT>> fillcolor="#def4ec" color="#2e937a" penwidth=1.1 tooltip="Proved step"];
+  zero [ id="zero" label=<<FONT COLOR="#12614f" POINT-SIZE="10"><B>Equation (4)</B></FONT><BR/><FONT POINT-SIZE="12">Poisson void formula</FONT>> fillcolor="#def4ec" color="#2e937a" penwidth=1.1 tooltip="Proved step"];
+  void [ id="void" label=<<FONT COLOR="#814e09" POINT-SIZE="10"><B>Section 2.1</B></FONT><BR/><FONT POINT-SIZE="12">Void-event continuity</FONT>> fillcolor="#fff6e3" color="#c38b35" penwidth=1.1 tooltip="Open step"];
+  scale [ id="scale" label=<<FONT COLOR="#814e09" POINT-SIZE="10"><B>Equation (3)</B></FONT><BR/><FONT POINT-SIZE="12">Eventually positive scale</FONT>> fillcolor="#fff6e3" color="#c38b35" penwidth=1.1 tooltip="Open step"];
+  max [ id="max" label=<<FONT COLOR="#12614f" POINT-SIZE="10"><B>Equations (2)–(4)</B></FONT><BR/><FONT POINT-SIZE="12">Maximum event identity</FONT>> fillcolor="#def4ec" color="#2e937a" penwidth=1.1 tooltip="Proved step"];
+  gumbel [ordering=in id="gumbel" label=<<FONT COLOR="#4c348d" POINT-SIZE="10"><B>Corollary 2.3</B></FONT><BR/><FONT POINT-SIZE="12">Gumbel limit for the maximum</FONT>> fillcolor="#eae6fa" color="#775dbc" penwidth=2.2 tooltip="Open result · reduction checked"];
+  decay -> diagonal [id="edge-decay-diagonal" weight=1];
+  exitZ -> diagonal [id="edge-exitZ-diagonal" weight=1];
+  exitT -> diagonal [id="edge-exitT-diagonal" weight=1];
+  torus -> diagonal [id="edge-torus-diagonal" weight=1];
+  diagonal -> rate [id="edge-diagonal-rate" weight=65];
+  rate -> boundary [id="edge-rate-boundary" weight=65];
+  couple -> bulk [id="edge-couple-bulk" weight=1];
+  boundary -> events [id="edge-boundary-events" weight=65];
+  bulk -> events [id="edge-bulk-events" weight=1];
+  events -> test [id="edge-events-test" weight=65];
+  cch -> test [id="edge-cch-test" weight=1];
+  couple -> compare [id="edge-couple-compare" weight=1];
+  test -> compare [id="edge-test-compare" weight=65];
+  metric -> compare [id="edge-metric-compare" weight=1];
+  compare -> slutsky [id="edge-compare-slutsky" weight=65];
+  cch -> slutsky [id="edge-cch-slutsky" weight=1];
+  exist -> slutsky [id="edge-exist-slutsky" weight=1];
+  proj -> main [id="edge-proj-main" weight=1];
+  slutsky -> main [id="edge-slutsky-main" weight=65];
+  poisson -> main [id="edge-poisson-main" weight=1];
+  tail -> zero [id="edge-tail-zero" weight=1];
+  zero -> gumbel [id="edge-zero-gumbel" weight=1];
+  void -> gumbel [id="edge-void-gumbel" weight=1];
+  main -> gumbel [id="edge-main-gumbel" weight=65];
+  scale -> gumbel [id="edge-scale-gumbel" weight=1];
+  max -> gumbel [id="edge-max-gumbel" weight=1];
+  {rank=same; decay; exitZ; exitT; torus;}
+  {rank=same; rate; couple;}
+  {rank=same; events; cch;}
+  {rank=same; metric; test;}
+  {rank=same; proj; slutsky; poisson;}
+  {rank=same; main; tail;}
+  {rank=same; scale; max; zero; void;}
+}

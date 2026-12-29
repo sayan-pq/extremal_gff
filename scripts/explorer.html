@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proof dependencies · Extremes of the zero-average GFF</title>
+<style>
+* {box-sizing:border-box}
+body {margin:0;background:#f3f5f7;color:#142337;font:15px/1.5 system-ui,sans-serif}
+header,main {max-width:1450px;margin:auto;padding:24px 3%}
+header {padding-bottom:0;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+h1,h2,p {margin:0}
+h1 {font:600 clamp(22px,2.4vw,32px)/1.2 Georgia,serif}
+h2 {font:600 24px/1.2 Georgia,serif;margin:10px 0}
+header p,small {color:#4d6275;font-size:13px}
+header p {margin-top:6px}
+a {color:#2c507d;text-underline-offset:3px}
+main {display:grid;grid-template-columns:minmax(0,1.6fr) minmax(345px,1fr);gap:22px;align-items:start}
+figure,aside {margin:0;border:1px solid #dae1e8;border-radius:12px;background:white;min-width:0}
+figure {padding:12px}
+figcaption {font-size:13px;padding:4px 8px 10px;color:#4d6275}
+svg {display:block;width:100%;height:auto}
+.node {cursor:pointer}
+.node:is(:hover,:focus-visible,.selected) path {stroke:#13263e;stroke-width:3px}
+.edge {opacity:.73}
+.edge.incoming,.edge.outgoing {opacity:1}
+.edge.incoming path,.edge.outgoing path {stroke:#142337;stroke-width:2.3px}
+.edge.incoming polygon,.edge.outgoing polygon {stroke:#142337;fill:#142337}
+aside {position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto;padding:22px}
+#summary {font-size:14px;color:#35485b}
+.row,nav {display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+.row {justify-content:space-between;margin-bottom:16px;font-size:13px}
+nav {margin-top:7px}
+nav a {border:1px solid #d5dfe9;border-radius:6px;text-decoration:none;font-size:13px;padding:5px 9px}
+nav a:hover {background:#edf3fa}
+#status {border-radius:5px;padding:4px 7px;font-weight:600}
+.input {background:#eef2fb;color:#304b80}
+.open {background:#fff6e3;color:#814e09}
+.reduction {background:#eae6fa;color:#4c348d}
+.checked {background:#def4ec;color:#12614f}
+h3 {font-size:12px;letter-spacing:1.1px;text-transform:uppercase;margin:20px 0 5px;color:#476079}
+details {margin-top:10px;border-top:1px solid #e4eaf0}
+summary {cursor:pointer;font-size:13px;padding:10px 0;overflow-wrap:anywhere}
+summary small {display:block;margin-left:16px;font-size:12px}
+pre {font:12.5px/1.6 "DejaVu Sans Mono",monospace;white-space:pre-wrap;overflow-wrap:anywhere;padding:13px;margin:0;background:#f2f5f9;border-radius:8px}
+#picker {display:none}
+@media(max-width:1040px){
+  main {grid-template-columns:1fr;max-width:830px}
+  header {max-width:830px}
+  aside {position:static;max-height:none}
+  #picker {display:block;margin-bottom:15px;width:100%;padding:10px;background:#fff;color:inherit;border:1px solid #ccd8e4;border-radius:6px;font-size:16px}
+  #details {scroll-margin-top:10px}
+}
+@media(max-width:630px){
+ figure {overflow-x:auto}
+ svg {min-width:710px}
+ aside {padding:15px}
+}
+</style>
+</head>
+<body>
+<header>
+<div><h1>Extremes of the zero-average Gaussian free field</h1>
+<p>Das &amp; Hazra · d ≥ 3 · Lean 4 proof plan</p></div>
+<a href="https://arxiv.org/abs/1808.03500v1" target="_blank" rel="noopener">arXiv:1808.03500v1</a>
+</header>
+<main>
+<figure>
+<figcaption>Arrows run from prerequisites to conclusions. Select a node to see its Lean statement and proof status.</figcaption>
+<!-- GRAPH -->
+</figure>
+<aside id="details">
+<select id="picker" aria-label="Choose a result"></select>
+<div aria-live="polite">
+<div class="row"><span id="status"></span><a id="page" target="_blank" rel="noopener"></a></div>
+<small id="reference"></small>
+<h2 id="name"></h2>
+<p id="summary"></p>
+</div>
+<div id="links"></div>
+<h3>Lean declarations</h3>
+<div id="code"></div>
+</aside>
+</main>
+<script>
+const data = /* DATA */;
+const element = id => document.getElementById(id);
+const panel = element('details');
+const picker = element('picker');
+function pick(key) {
+  if (location.hash !== '#' + key) history.pushState(null,'','#' + key);
+  render(key);
+  if (matchMedia('(max-width:1040px)').matches) panel.scrollIntoView({block:'start'});
+}
+function links(title, keys) {
+  if (!keys.length) return;
+  const h = document.createElement('h3');
+  h.textContent = title;
+  const nav = document.createElement('nav');
+  nav.setAttribute('aria-label', title);
+  for (const key of keys) {
+    const a = document.createElement('a');
+    a.href = '#' + key;
+    a.textContent = data[key].name;
+    a.onclick = e => {e.preventDefault();pick(key)};
+    nav.append(a);
+  }
+  element('links').append(h, nav);
+}
+function render(key) {
+  if (!Object.hasOwn(data,key)) key = 'main';
+  const item = data[key];
+  picker.value = key;
+  for (const id of Object.keys(data)) {
+    element(id).classList.toggle('selected', id === key);
+    element(id).setAttribute('aria-pressed', id === key);
+  }
+  for (const edge of document.querySelectorAll('.edge')) {
+    const [,from,to] = edge.id.split('-');
+    edge.classList.toggle('incoming',to === key);
+    edge.classList.toggle('outgoing',from === key);
+  }
+  element('page').href = 'https://arxiv.org/pdf/1808.03500v1#page=' + item.page;
+  element('page').textContent = 'Paper p. ' + item.page + '';
+  element('status').className = item.kind;
+  for (const [id,value] of Object.entries({status:item.status, reference:item.ref, name:item.name, summary:item.note}))
+    element(id).textContent = value;
+  element('links').replaceChildren();
+  links('Depends on',item.needs);
+  links('Used by',Object.keys(data).filter(k => data[k].needs.includes(key)));
+  element('code').replaceChildren();
+  item.declarations.forEach(({location,source},i) => {
+    const d = document.createElement('details');
+    d.open = i === 0;
+    const label = document.createElement('summary');
+    label.textContent = source.split(/\s+/)[1];
+    const file = document.createElement('small');
+    file.textContent = location;
+    label.append(file);
+    const pre = document.createElement('pre');
+    pre.textContent = source;
+    d.append(label,pre);
+    element('code').append(d);
+  });
+  panel.scrollTop = 0;
+}
+for (const [key, {name,ref,status}] of Object.entries(data)) {
+  const g = element(key);
+  g.setAttribute('role','button');
+  g.setAttribute('tabindex','0');
+  g.setAttribute('aria-label',ref + ' · ' + name + ' · ' + status);
+  g.querySelector('title').textContent = name;
+  g.onclick = () => pick(key);
+  g.onkeydown = e => {
+    if (e.key === 'Enter' || e.key === ' ') {e.preventDefault();pick(key)}
+  };
+  picker.add(new Option(ref + ' · ' + name, key));
+}
+picker.onchange = () => pick(picker.value);
+window.addEventListener('hashchange', () => render(location.hash.slice(1)));
+render(location.hash.slice(1));
+</script>
+</body>
+</html>
