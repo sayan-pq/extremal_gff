@@ -1,329 +1,347 @@
-<svg width="737pt" height="770pt"
- viewBox="0.00 0.00 737.18 769.68" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<svg width="772pt" height="770pt"
+ viewBox="0.00 0.00 772.38 769.68" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
 <g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(15.84 753.84)">
 <title>proof</title>
-<polygon fill="#ffffff" stroke="transparent" points="-15.84,15.84 -15.84,-753.84 721.34,-753.84 721.34,15.84 -15.84,15.84"/>
-<polygon fill="#eef2fb" stroke="transparent" points="139.75,-9 139.75,-33 212.75,-33 212.75,-9 139.75,-9"/>
-<text text-anchor="start" x="145.75" y="-18.2" font-family="DejaVu Sans" font-size="11.00" fill="#304b80">Cited input</text>
-<polygon fill="#fff6e3" stroke="transparent" points="217.75,-9 217.75,-33 287.75,-33 287.75,-9 217.75,-9"/>
-<text text-anchor="start" x="223.75" y="-18.2" font-family="DejaVu Sans" font-size="11.00" fill="#814e09">Open step</text>
-<polygon fill="#eae6fa" stroke="transparent" points="292.75,-9 292.75,-33 481.75,-33 481.75,-9 292.75,-9"/>
-<text text-anchor="start" x="298.75" y="-18.2" font-family="DejaVu Sans" font-size="11.00" fill="#4c348d">Open result · reduction checked</text>
-<polygon fill="#def4ec" stroke="transparent" points="486.75,-9 486.75,-33 565.75,-33 565.75,-9 486.75,-9"/>
-<text text-anchor="start" x="492.75" y="-18.2" font-family="DejaVu Sans" font-size="11.00" fill="#12614f">Proved step</text>
+<polygon fill="#ffffff" stroke="transparent" points="-15.84,15.84 -15.84,-753.84 756.54,-753.84 756.54,15.84 -15.84,15.84"/>
+<polygon fill="#eef2fb" stroke="transparent" points="157.35,-9 157.35,-33 230.35,-33 230.35,-9 157.35,-9"/>
+<text text-anchor="start" x="163.35" y="-18.2" font-family="DejaVu Sans" font-size="11.00" fill="#304b80">Cited input</text>
+<polygon fill="#fff6e3" stroke="transparent" points="235.35,-9 235.35,-33 305.35,-33 305.35,-9 235.35,-9"/>
+<text text-anchor="start" x="241.35" y="-18.2" font-family="DejaVu Sans" font-size="11.00" fill="#814e09">Open step</text>
+<polygon fill="#eae6fa" stroke="transparent" points="310.35,-9 310.35,-33 499.35,-33 499.35,-9 310.35,-9"/>
+<text text-anchor="start" x="316.35" y="-18.2" font-family="DejaVu Sans" font-size="11.00" fill="#4c348d">Open result · reduction checked</text>
+<polygon fill="#def4ec" stroke="transparent" points="504.35,-9 504.35,-33 583.35,-33 583.35,-9 504.35,-9"/>
+<text text-anchor="start" x="510.35" y="-18.2" font-family="DejaVu Sans" font-size="11.00" fill="#12614f">Proved step</text>
 <!-- decay&#45;&gt;diagonal -->
 <g id="edge&#45;decay&#45;diagonal" class="edge">
 <title>decay&#45;&gt;diagonal</title>
-<path fill="none" stroke="#79879a" stroke-width="1.2" d="M176.64,-703.34C205.24,-694.5 241.22,-683.38 271.44,-674.03"/>
-<polygon fill="#79879a" stroke="#79879a" stroke-width="1.2" points="272.35,-676.1 277.8,-672.07 271.02,-671.82 272.35,-676.1"/>
+<path fill="none" stroke="#79879a" stroke-width="1.2" d="M406.26,-701.85C400.2,-694.39 393.01,-685.54 386.53,-677.56"/>
+<polygon fill="#79879a" stroke="#79879a" stroke-width="1.2" points="387.94,-675.75 382.17,-672.2 384.47,-678.58 387.94,-675.75"/>
 </g>
 <!-- exitZ&#45;&gt;diagonal -->
 <g id="edge&#45;exitZ&#45;diagonal" class="edge">
 <title>exitZ&#45;&gt;diagonal</title>
-<path fill="none" stroke="#79879a" stroke-width="1.2" d="M279.56,-701.85C288.4,-694.1 298.94,-684.86 308.31,-676.64"/>
-<polygon fill="#79879a" stroke="#79879a" stroke-width="1.2" points="310.05,-678.1 313.38,-672.2 307.09,-674.73 310.05,-678.1"/>
+<path fill="none" stroke="#79879a" stroke-width="1.2" d="M203.2,-701.93C233.71,-693.25 270.86,-682.69 302.18,-673.78"/>
+<polygon fill="#79879a" stroke="#79879a" stroke-width="1.2" points="302.82,-675.92 308.36,-672.02 301.6,-671.62 302.82,-675.92"/>
+</g>
+<!-- exitZ&#45;&gt;couple -->
+<g id="edge&#45;exitZ&#45;couple" class="edge">
+<title>exitZ&#45;&gt;couple</title>
+<path fill="none" stroke="#79879a" stroke-width="1.2" d="M153.42,-701.74C167.11,-678.62 191.44,-637.55 206.64,-611.88"/>
+<polygon fill="#79879a" stroke="#79879a" stroke-width="1.2" points="208.6,-612.98 209.93,-606.33 204.74,-610.7 208.6,-612.98"/>
 </g>
 <!-- exitT&#45;&gt;diagonal -->
 <g id="edge&#45;exitT&#45;diagonal" class="edge">
 <title>exitT&#45;&gt;diagonal</title>
-<path fill="none" stroke="#79879a" stroke-width="1.2" d="M387.17,-701.85C378.13,-694.03 367.33,-684.69 357.76,-676.41"/>
-<polygon fill="#79879a" stroke="#79879a" stroke-width="1.2" points="359.19,-674.69 352.89,-672.2 356.26,-678.08 359.19,-674.69"/>
+<path fill="none" stroke="#79879a" stroke-width="1.2" d="M311.1,-701.85C320.63,-694.03 332.01,-684.69 342.1,-676.41"/>
+<polygon fill="#79879a" stroke="#79879a" stroke-width="1.2" points="343.71,-677.99 347.24,-672.2 340.87,-674.53 343.71,-677.99"/>
+</g>
+<!-- exitT&#45;&gt;couple -->
+<g id="edge&#45;exitT&#45;couple" class="edge">
+<title>exitT&#45;&gt;couple</title>
+<path fill="none" stroke="#79879a" stroke-width="1.2" d="M280.9,-701.74C268.51,-678.72 246.53,-637.9 232.69,-612.21"/>
+<polygon fill="#79879a" stroke="#79879a" stroke-width="1.2" points="234.54,-610.91 229.53,-606.33 230.59,-613.03 234.54,-610.91"/>
 </g>
 <!-- torus&#45;&gt;diagonal -->
 <g id="edge&#45;torus&#45;diagonal" class="edge">
 <title>torus&#45;&gt;diagonal</title>
-<path fill="none" stroke="#79879a" stroke-width="1.2" d="M485.85,-704.16C457.98,-695.19 422.18,-683.68 392.23,-674.05"/>
-<polygon fill="#79879a" stroke="#79879a" stroke-width="1.2" points="392.71,-671.85 385.94,-672.02 391.34,-676.12 392.71,-671.85"/>
+<path fill="none" stroke="#79879a" stroke-width="1.2" d="M488.98,-701.85C467.25,-693.42 440.98,-683.23 418.49,-674.51"/>
+<polygon fill="#79879a" stroke="#79879a" stroke-width="1.2" points="419.03,-672.31 412.25,-672.09 417.41,-676.49 419.03,-672.31"/>
 </g>
 <!-- diagonal&#45;&gt;rate -->
 <g id="edge&#45;diagonal&#45;rate" class="edge">
 <title>diagonal&#45;&gt;rate</title>
-<path fill="none" stroke="#79879a" stroke-width="1.2" d="M333,-635.85C333,-628.82 333,-620.56 333,-612.95"/>
-<polygon fill="#79879a" stroke="#79879a" stroke-width="1.2" points="335.24,-612.6 333,-606.2 330.76,-612.6 335.24,-612.6"/>
+<path fill="none" stroke="#79879a" stroke-width="1.2" d="M368.2,-635.85C368.2,-628.82 368.2,-620.56 368.2,-612.95"/>
+<polygon fill="#79879a" stroke="#79879a" stroke-width="1.2" points="370.44,-612.6 368.2,-606.2 365.96,-612.6 370.44,-612.6"/>
+</g>
+<!-- diagonal&#45;&gt;couple -->
+<g id="edge&#45;diagonal&#45;couple" class="edge">
+<title>diagonal&#45;&gt;couple</title>
+<path fill="none" stroke="#79879a" stroke-width="1.2" d="M328.54,-635.85C309.21,-627.49 285.88,-617.4 265.82,-608.73"/>
+<polygon fill="#79879a" stroke="#79879a" stroke-width="1.2" points="266.47,-606.57 259.71,-606.09 264.7,-610.68 266.47,-606.57"/>
 </g>
 <!-- rate&#45;&gt;boundary -->
 <g id="edge&#45;rate&#45;boundary" class="edge">
 <title>rate&#45;&gt;boundary</title>
-<path fill="none" stroke="#79879a" stroke-width="1.2" d="M333,-569.85C333,-562.82 333,-554.56 333,-546.95"/>
-<polygon fill="#79879a" stroke="#79879a" stroke-width="1.2" points="335.24,-546.6 333,-540.2 330.76,-546.6 335.24,-546.6"/>
+<path fill="none" stroke="#79879a" stroke-width="1.2" d="M368.2,-569.85C368.2,-562.82 368.2,-554.56 368.2,-546.95"/>
+<polygon fill="#79879a" stroke="#79879a" stroke-width="1.2" points="370.44,-546.6 368.2,-540.2 365.96,-546.6 370.44,-546.6"/>
 </g>
 <!-- couple&#45;&gt;bulk -->
 <g id="edge&#45;couple&#45;bulk" class="edge">
 <title>couple&#45;&gt;bulk</title>
-<path fill="none" stroke="#79879a" stroke-width="1.2" d="M546.53,-569.85C540.11,-562.24 532.48,-553.2 525.65,-545.1"/>
-<polygon fill="#79879a" stroke="#79879a" stroke-width="1.2" points="527.35,-543.65 521.51,-540.2 523.93,-546.53 527.35,-543.65"/>
+<path fill="none" stroke="#79879a" stroke-width="1.2" d="M220.2,-569.85C220.2,-562.82 220.2,-554.56 220.2,-546.95"/>
+<polygon fill="#79879a" stroke="#79879a" stroke-width="1.2" points="222.44,-546.6 220.2,-540.2 217.96,-546.6 222.44,-546.6"/>
 </g>
 <!-- couple&#45;&gt;compare -->
 <g id="edge&#45;couple&#45;compare" class="edge">
 <title>couple&#45;&gt;compare</title>
-<path fill="none" stroke="#79879a" stroke-width="1.2" d="M571.98,-569.87C595.95,-530.1 647.03,-430.49 598,-372 596.62,-370.35 509.09,-355.04 435.01,-342.33"/>
-<polygon fill="#79879a" stroke="#79879a" stroke-width="1.2" points="435.02,-340.06 428.34,-341.19 434.27,-344.48 435.02,-340.06"/>
+<path fill="none" stroke="#79879a" stroke-width="1.2" d="M184.6,-569.95C173.06,-562.48 161.6,-552.52 155.2,-540 148.68,-527.25 148.4,-452.49 157.2,-438 186.71,-389.37 245,-360.44 292.84,-344.04"/>
+<polygon fill="#79879a" stroke="#79879a" stroke-width="1.2" points="293.57,-346.16 298.92,-342.01 292.14,-341.91 293.57,-346.16"/>
 </g>
 <!-- boundary&#45;&gt;events -->
 <g id="edge&#45;boundary&#45;events" class="edge">
 <title>boundary&#45;&gt;events</title>
-<path fill="none" stroke="#79879a" stroke-width="1.2" d="M333,-503.85C333,-496.82 333,-488.56 333,-480.95"/>
-<polygon fill="#79879a" stroke="#79879a" stroke-width="1.2" points="335.24,-480.6 333,-474.2 330.76,-480.6 335.24,-480.6"/>
+<path fill="none" stroke="#79879a" stroke-width="1.2" d="M368.2,-503.85C368.2,-496.82 368.2,-488.56 368.2,-480.95"/>
+<polygon fill="#79879a" stroke="#79879a" stroke-width="1.2" points="370.44,-480.6 368.2,-474.2 365.96,-480.6 370.44,-480.6"/>
 </g>
 <!-- bulk&#45;&gt;events -->
 <g id="edge&#45;bulk&#45;events" class="edge">
 <title>bulk&#45;&gt;events</title>
-<path fill="none" stroke="#79879a" stroke-width="1.2" d="M460.37,-503.85C437.36,-495.39 409.51,-485.14 385.73,-476.39"/>
-<polygon fill="#79879a" stroke="#79879a" stroke-width="1.2" points="386.24,-474.19 379.46,-474.09 384.69,-478.4 386.24,-474.19"/>
+<path fill="none" stroke="#79879a" stroke-width="1.2" d="M259.86,-503.85C279.18,-495.49 302.51,-485.4 322.57,-476.73"/>
+<polygon fill="#79879a" stroke="#79879a" stroke-width="1.2" points="323.7,-478.68 328.68,-474.09 321.92,-474.57 323.7,-478.68"/>
 </g>
 <!-- events&#45;&gt;test -->
 <g id="edge&#45;events&#45;test" class="edge">
 <title>events&#45;&gt;test</title>
-<path fill="none" stroke="#79879a" stroke-width="1.2" d="M333,-437.85C333,-430.82 333,-422.56 333,-414.95"/>
-<polygon fill="#79879a" stroke="#79879a" stroke-width="1.2" points="335.24,-414.6 333,-408.2 330.76,-414.6 335.24,-414.6"/>
+<path fill="none" stroke="#79879a" stroke-width="1.2" d="M368.2,-437.85C368.2,-430.82 368.2,-422.56 368.2,-414.95"/>
+<polygon fill="#79879a" stroke="#79879a" stroke-width="1.2" points="370.44,-414.6 368.2,-408.2 365.96,-414.6 370.44,-414.6"/>
 </g>
 <!-- cch&#45;&gt;test -->
 <g id="edge&#45;cch&#45;test" class="edge">
 <title>cch&#45;&gt;test</title>
-<path fill="none" stroke="#79879a" stroke-width="1.2" d="M235.64,-437.85C252.79,-429.6 273.45,-419.66 291.32,-411.06"/>
-<polygon fill="#79879a" stroke="#79879a" stroke-width="1.2" points="292.46,-412.99 297.26,-408.2 290.52,-408.95 292.46,-412.99"/>
+<path fill="none" stroke="#79879a" stroke-width="1.2" d="M270.11,-437.85C287.38,-429.6 308.2,-419.66 326.2,-411.06"/>
+<polygon fill="#79879a" stroke="#79879a" stroke-width="1.2" points="327.38,-412.98 332.19,-408.2 325.45,-408.94 327.38,-412.98"/>
 </g>
 <!-- cch&#45;&gt;slutsky -->
 <g id="edge&#45;cch&#45;slutsky" class="edge">
 <title>cch&#45;&gt;slutsky</title>
-<path fill="none" stroke="#79879a" stroke-width="1.2" d="M198.72,-437.75C197.42,-407.66 199,-345.07 230,-306 239.25,-294.35 252.03,-285.47 265.45,-278.76"/>
-<polygon fill="#79879a" stroke="#79879a" stroke-width="1.2" points="266.41,-280.78 271.23,-276.01 264.49,-276.74 266.41,-280.78"/>
+<path fill="none" stroke="#79879a" stroke-width="1.2" d="M165.14,-452.8C84.32,-447.56 -33.41,-430.08 9.2,-372 26.36,-348.61 192.49,-303.29 292.64,-277.72"/>
+<polygon fill="#79879a" stroke="#79879a" stroke-width="1.2" points="293.49,-279.82 299.14,-276.07 292.38,-275.47 293.49,-279.82"/>
 </g>
 <!-- test&#45;&gt;compare -->
 <g id="edge&#45;test&#45;compare" class="edge">
 <title>test&#45;&gt;compare</title>
-<path fill="none" stroke="#79879a" stroke-width="1.2" d="M333,-371.85C333,-364.82 333,-356.56 333,-348.95"/>
-<polygon fill="#79879a" stroke="#79879a" stroke-width="1.2" points="335.24,-348.6 333,-342.2 330.76,-348.6 335.24,-348.6"/>
+<path fill="none" stroke="#79879a" stroke-width="1.2" d="M368.2,-371.85C368.2,-364.82 368.2,-356.56 368.2,-348.95"/>
+<polygon fill="#79879a" stroke="#79879a" stroke-width="1.2" points="370.44,-348.6 368.2,-342.2 365.96,-348.6 370.44,-348.6"/>
 </g>
 <!-- metric&#45;&gt;compare -->
 <g id="edge&#45;metric&#45;compare" class="edge">
 <title>metric&#45;&gt;compare</title>
-<path fill="none" stroke="#79879a" stroke-width="1.2" d="M464.03,-371.85C440.26,-363.35 411.47,-353.05 386.93,-344.28"/>
-<polygon fill="#79879a" stroke="#79879a" stroke-width="1.2" points="387.57,-342.13 380.79,-342.09 386.06,-346.35 387.57,-342.13"/>
+<path fill="none" stroke="#79879a" stroke-width="1.2" d="M168,-371.93C205.33,-363.18 250.85,-352.51 289.05,-343.56"/>
+<polygon fill="#79879a" stroke="#79879a" stroke-width="1.2" points="289.88,-345.66 295.6,-342.02 288.86,-341.3 289.88,-345.66"/>
 </g>
 <!-- compare&#45;&gt;slutsky -->
 <g id="edge&#45;compare&#45;slutsky" class="edge">
 <title>compare&#45;&gt;slutsky</title>
-<path fill="none" stroke="#79879a" stroke-width="1.2" d="M333,-305.85C333,-298.82 333,-290.56 333,-282.95"/>
-<polygon fill="#79879a" stroke="#79879a" stroke-width="1.2" points="335.24,-282.6 333,-276.2 330.76,-282.6 335.24,-282.6"/>
+<path fill="none" stroke="#79879a" stroke-width="1.2" d="M368.2,-305.85C368.2,-298.82 368.2,-290.56 368.2,-282.95"/>
+<polygon fill="#79879a" stroke="#79879a" stroke-width="1.2" points="370.44,-282.6 368.2,-276.2 365.96,-282.6 370.44,-282.6"/>
 </g>
 <!-- exist&#45;&gt;slutsky -->
 <g id="edge&#45;exist&#45;slutsky" class="edge">
 <title>exist&#45;&gt;slutsky</title>
-<path fill="none" stroke="#79879a" stroke-width="1.2" d="M459.64,-305.85C436.76,-297.39 409.07,-287.14 385.42,-278.39"/>
-<polygon fill="#79879a" stroke="#79879a" stroke-width="1.2" points="385.97,-276.21 379.19,-276.09 384.41,-280.41 385.97,-276.21"/>
+<path fill="none" stroke="#79879a" stroke-width="1.2" d="M494.84,-305.85C471.96,-297.39 444.27,-287.14 420.62,-278.39"/>
+<polygon fill="#79879a" stroke="#79879a" stroke-width="1.2" points="421.17,-276.21 414.39,-276.09 419.61,-280.41 421.17,-276.21"/>
 </g>
 <!-- slutsky&#45;&gt;main -->
 <g id="edge&#45;slutsky&#45;main" class="edge">
 <title>slutsky&#45;&gt;main</title>
-<path fill="none" stroke="#79879a" stroke-width="1.2" d="M333,-239.85C333,-232.82 333,-224.56 333,-216.95"/>
-<polygon fill="#79879a" stroke="#79879a" stroke-width="1.2" points="335.24,-216.6 333,-210.2 330.76,-216.6 335.24,-216.6"/>
+<path fill="none" stroke="#79879a" stroke-width="1.2" d="M368.2,-239.85C368.2,-232.82 368.2,-224.56 368.2,-216.95"/>
+<polygon fill="#79879a" stroke="#79879a" stroke-width="1.2" points="370.44,-216.6 368.2,-210.2 365.96,-216.6 370.44,-216.6"/>
 </g>
 <!-- proj&#45;&gt;main -->
 <g id="edge&#45;proj&#45;main" class="edge">
 <title>proj&#45;&gt;main</title>
-<path fill="none" stroke="#79879a" stroke-width="1.2" d="M215.88,-239.85C236.95,-231.42 262.43,-221.23 284.24,-212.51"/>
-<polygon fill="#79879a" stroke="#79879a" stroke-width="1.2" points="285.17,-214.54 290.28,-210.09 283.51,-210.38 285.17,-214.54"/>
+<path fill="none" stroke="#79879a" stroke-width="1.2" d="M251.07,-239.85C272.14,-231.42 297.62,-221.23 319.43,-212.51"/>
+<polygon fill="#79879a" stroke="#79879a" stroke-width="1.2" points="320.37,-214.54 325.48,-210.09 318.7,-210.38 320.37,-214.54"/>
 </g>
 <!-- poisson&#45;&gt;main -->
 <g id="edge&#45;poisson&#45;main" class="edge">
 <title>poisson&#45;&gt;main</title>
-<path fill="none" stroke="#79879a" stroke-width="1.2" d="M452.32,-239.85C430.86,-231.42 404.9,-221.23 382.68,-212.51"/>
-<polygon fill="#79879a" stroke="#79879a" stroke-width="1.2" points="383.29,-210.34 376.52,-210.09 381.66,-214.51 383.29,-210.34"/>
+<path fill="none" stroke="#79879a" stroke-width="1.2" d="M487.52,-239.85C466.05,-231.42 440.09,-221.23 417.88,-212.51"/>
+<polygon fill="#79879a" stroke="#79879a" stroke-width="1.2" points="418.49,-210.34 411.72,-210.09 416.85,-214.51 418.49,-210.34"/>
 </g>
 <!-- main&#45;&gt;gumbel -->
 <g id="edge&#45;main&#45;gumbel" class="edge">
 <title>main&#45;&gt;gumbel</title>
-<path fill="none" stroke="#79879a" stroke-width="1.2" d="M333,-173.74C333,-150.91 333,-110.59 333,-84.86"/>
-<polygon fill="#79879a" stroke="#79879a" stroke-width="1.2" points="335.24,-84.73 333,-78.33 330.76,-84.73 335.24,-84.73"/>
+<path fill="none" stroke="#79879a" stroke-width="1.2" d="M368.2,-173.74C368.2,-150.91 368.2,-110.59 368.2,-84.86"/>
+<polygon fill="#79879a" stroke="#79879a" stroke-width="1.2" points="370.44,-84.73 368.2,-78.33 365.96,-84.73 370.44,-84.73"/>
 </g>
 <!-- tail&#45;&gt;zero -->
 <g id="edge&#45;tail&#45;zero" class="edge">
 <title>tail&#45;&gt;zero</title>
-<path fill="none" stroke="#79879a" stroke-width="1.2" d="M72,-173.85C72,-166.82 72,-158.56 72,-150.95"/>
-<polygon fill="#79879a" stroke="#79879a" stroke-width="1.2" points="74.24,-150.6 72,-144.2 69.76,-150.6 74.24,-150.6"/>
+<path fill="none" stroke="#79879a" stroke-width="1.2" d="M107.2,-173.85C107.2,-166.82 107.2,-158.56 107.2,-150.95"/>
+<polygon fill="#79879a" stroke="#79879a" stroke-width="1.2" points="109.44,-150.6 107.2,-144.2 104.96,-150.6 109.44,-150.6"/>
 </g>
 <!-- zero&#45;&gt;gumbel -->
 <g id="edge&#45;zero&#45;gumbel" class="edge">
 <title>zero&#45;&gt;gumbel</title>
-<path fill="none" stroke="#79879a" stroke-width="1.2" d="M141.6,-107.93C177.29,-99.18 220.81,-88.51 257.33,-79.56"/>
-<polygon fill="#79879a" stroke="#79879a" stroke-width="1.2" points="257.91,-81.72 263.59,-78.02 256.84,-77.37 257.91,-81.72"/>
+<path fill="none" stroke="#79879a" stroke-width="1.2" d="M176.8,-107.93C212.49,-99.18 256.01,-88.51 292.53,-79.56"/>
+<polygon fill="#79879a" stroke="#79879a" stroke-width="1.2" points="293.11,-81.72 298.79,-78.02 292.04,-77.37 293.11,-81.72"/>
 </g>
 <!-- void&#45;&gt;gumbel -->
 <g id="edge&#45;void&#45;gumbel" class="edge">
 <title>void&#45;&gt;gumbel</title>
-<path fill="none" stroke="#79879a" stroke-width="1.2" d="M260.53,-107.85C272.96,-99.81 287.87,-90.17 300.93,-81.73"/>
-<polygon fill="#79879a" stroke="#79879a" stroke-width="1.2" points="302.24,-83.55 306.4,-78.2 299.81,-79.79 302.24,-83.55"/>
+<path fill="none" stroke="#79879a" stroke-width="1.2" d="M295.73,-107.85C308.16,-99.81 323.07,-90.17 336.12,-81.73"/>
+<polygon fill="#79879a" stroke="#79879a" stroke-width="1.2" points="337.43,-83.55 341.59,-78.2 335,-79.79 337.43,-83.55"/>
 </g>
 <!-- scale&#45;&gt;gumbel -->
 <g id="edge&#45;scale&#45;gumbel" class="edge">
 <title>scale&#45;&gt;gumbel</title>
-<path fill="none" stroke="#79879a" stroke-width="1.2" d="M412.06,-107.85C398.38,-99.74 381.94,-90 367.61,-81.51"/>
-<polygon fill="#79879a" stroke="#79879a" stroke-width="1.2" points="368.67,-79.53 362.02,-78.2 366.39,-83.39 368.67,-79.53"/>
+<path fill="none" stroke="#79879a" stroke-width="1.2" d="M447.25,-107.85C433.58,-99.74 417.14,-90 402.8,-81.51"/>
+<polygon fill="#79879a" stroke="#79879a" stroke-width="1.2" points="403.87,-79.53 397.22,-78.2 401.58,-83.39 403.87,-79.53"/>
 </g>
 <!-- max&#45;&gt;gumbel -->
 <g id="edge&#45;max&#45;gumbel" class="edge">
 <title>max&#45;&gt;gumbel</title>
-<path fill="none" stroke="#79879a" stroke-width="1.2" d="M545.67,-107.93C505.85,-99.15 457.26,-88.42 416.58,-79.44"/>
-<polygon fill="#79879a" stroke="#79879a" stroke-width="1.2" points="416.85,-77.21 410.12,-78.02 415.89,-81.59 416.85,-77.21"/>
+<path fill="none" stroke="#79879a" stroke-width="1.2" d="M580.86,-107.93C541.05,-99.15 492.45,-88.42 451.77,-79.44"/>
+<polygon fill="#79879a" stroke="#79879a" stroke-width="1.2" points="452.05,-77.21 445.32,-78.02 451.08,-81.59 452.05,-77.21"/>
 </g>
 <!-- decay -->
 <g id="decay" class="node">
 <title>decay</title>
-<g id="a_decay"><a xlink:title="Cited input">
-<path fill="#eef2fb" stroke="#627ca9" stroke-width="1.1" d="M164.5,-738C164.5,-738 87.5,-738 87.5,-738 81.5,-738 75.5,-732 75.5,-726 75.5,-726 75.5,-714 75.5,-714 75.5,-708 81.5,-702 87.5,-702 87.5,-702 164.5,-702 164.5,-702 170.5,-702 176.5,-708 176.5,-714 176.5,-714 176.5,-726 176.5,-726 176.5,-732 170.5,-738 164.5,-738"/>
-<text text-anchor="start" x="95" y="-724" font-family="DejaVu Sans" font-weight="bold" font-size="10.00" fill="#304b80">Lemma 2.4</text>
-<text text-anchor="start" x="85.5" y="-712.4" font-family="DejaVu Sans" font-size="12.00" fill="#142337">Lattice decay</text>
+<g id="a_decay"><a xlink:title="Proved step">
+<path fill="#def4ec" stroke="#2e937a" stroke-width="1.1" d="M458.7,-738C458.7,-738 381.7,-738 381.7,-738 375.7,-738 369.7,-732 369.7,-726 369.7,-726 369.7,-714 369.7,-714 369.7,-708 375.7,-702 381.7,-702 381.7,-702 458.7,-702 458.7,-702 464.7,-702 470.7,-708 470.7,-714 470.7,-714 470.7,-726 470.7,-726 470.7,-732 464.7,-738 458.7,-738"/>
+<text text-anchor="start" x="389.2" y="-724" font-family="DejaVu Sans" font-weight="bold" font-size="10.00" fill="#12614f">Lemma 2.4</text>
+<text text-anchor="start" x="379.7" y="-712.4" font-family="DejaVu Sans" font-size="12.00" fill="#142337">Lattice decay</text>
 </a>
 </g>
 </g>
 <!-- exitZ -->
 <g id="exitZ" class="node">
 <title>exitZ</title>
-<g id="a_exitZ"><a xlink:title="Cited input">
-<path fill="#eef2fb" stroke="#627ca9" stroke-width="1.1" d="M315.5,-738C315.5,-738 204.5,-738 204.5,-738 198.5,-738 192.5,-732 192.5,-726 192.5,-726 192.5,-714 192.5,-714 192.5,-708 198.5,-702 204.5,-702 204.5,-702 315.5,-702 315.5,-702 321.5,-702 327.5,-708 327.5,-714 327.5,-714 327.5,-726 327.5,-726 327.5,-732 321.5,-738 315.5,-738"/>
-<text text-anchor="start" x="229" y="-724" font-family="DejaVu Sans" font-weight="bold" font-size="10.00" fill="#304b80">Lemma 2.5</text>
-<text text-anchor="start" x="202.5" y="-712.4" font-family="DejaVu Sans" font-size="12.00" fill="#142337">Lattice exit identity</text>
+<g id="a_exitZ"><a xlink:title="Proved step">
+<path fill="#def4ec" stroke="#2e937a" stroke-width="1.1" d="M198.7,-738C198.7,-738 87.7,-738 87.7,-738 81.7,-738 75.7,-732 75.7,-726 75.7,-726 75.7,-714 75.7,-714 75.7,-708 81.7,-702 87.7,-702 87.7,-702 198.7,-702 198.7,-702 204.7,-702 210.7,-708 210.7,-714 210.7,-714 210.7,-726 210.7,-726 210.7,-732 204.7,-738 198.7,-738"/>
+<text text-anchor="start" x="112.2" y="-724" font-family="DejaVu Sans" font-weight="bold" font-size="10.00" fill="#12614f">Lemma 2.5</text>
+<text text-anchor="start" x="85.7" y="-712.4" font-family="DejaVu Sans" font-size="12.00" fill="#142337">Lattice exit identity</text>
 </a>
 </g>
 </g>
 <!-- exitT -->
 <g id="exitT" class="node">
 <title>exitT</title>
-<g id="a_exitT"><a xlink:title="Cited input">
-<path fill="#eef2fb" stroke="#627ca9" stroke-width="1.1" d="M458,-738C458,-738 356,-738 356,-738 350,-738 344,-732 344,-726 344,-726 344,-714 344,-714 344,-708 350,-702 356,-702 356,-702 458,-702 458,-702 464,-702 470,-708 470,-714 470,-714 470,-726 470,-726 470,-732 464,-738 458,-738"/>
-<text text-anchor="start" x="376" y="-724" font-family="DejaVu Sans" font-weight="bold" font-size="10.00" fill="#304b80">Lemma 2.6</text>
-<text text-anchor="start" x="354" y="-712.4" font-family="DejaVu Sans" font-size="12.00" fill="#142337">Torus exit identity</text>
+<g id="a_exitT"><a xlink:title="Proved step">
+<path fill="#def4ec" stroke="#2e937a" stroke-width="1.1" d="M341.2,-738C341.2,-738 239.2,-738 239.2,-738 233.2,-738 227.2,-732 227.2,-726 227.2,-726 227.2,-714 227.2,-714 227.2,-708 233.2,-702 239.2,-702 239.2,-702 341.2,-702 341.2,-702 347.2,-702 353.2,-708 353.2,-714 353.2,-714 353.2,-726 353.2,-726 353.2,-732 347.2,-738 341.2,-738"/>
+<text text-anchor="start" x="259.2" y="-724" font-family="DejaVu Sans" font-weight="bold" font-size="10.00" fill="#12614f">Lemma 2.6</text>
+<text text-anchor="start" x="237.2" y="-712.4" font-family="DejaVu Sans" font-size="12.00" fill="#142337">Torus exit identity</text>
 </a>
 </g>
 </g>
 <!-- torus -->
 <g id="torus" class="node">
 <title>torus</title>
-<g id="a_torus"><a xlink:title="Cited input">
-<path fill="#eef2fb" stroke="#627ca9" stroke-width="1.1" d="M566,-738C566,-738 498,-738 498,-738 492,-738 486,-732 486,-726 486,-726 486,-714 486,-714 486,-708 492,-702 498,-702 498,-702 566,-702 566,-702 572,-702 578,-708 578,-714 578,-714 578,-726 578,-726 578,-732 572,-738 566,-738"/>
-<text text-anchor="start" x="501" y="-724" font-family="DejaVu Sans" font-weight="bold" font-size="10.00" fill="#304b80">Lemma 2.7</text>
-<text text-anchor="start" x="496" y="-712.4" font-family="DejaVu Sans" font-size="12.00" fill="#142337">Torus decay</text>
+<g id="a_torus"><a xlink:title="Proved step">
+<path fill="#def4ec" stroke="#2e937a" stroke-width="1.1" d="M567.2,-738C567.2,-738 499.2,-738 499.2,-738 493.2,-738 487.2,-732 487.2,-726 487.2,-726 487.2,-714 487.2,-714 487.2,-708 493.2,-702 499.2,-702 499.2,-702 567.2,-702 567.2,-702 573.2,-702 579.2,-708 579.2,-714 579.2,-714 579.2,-726 579.2,-726 579.2,-732 573.2,-738 567.2,-738"/>
+<text text-anchor="start" x="502.2" y="-724" font-family="DejaVu Sans" font-weight="bold" font-size="10.00" fill="#12614f">Lemma 2.7</text>
+<text text-anchor="start" x="497.2" y="-712.4" font-family="DejaVu Sans" font-size="12.00" fill="#142337">Torus decay</text>
 </a>
 </g>
 </g>
 <!-- diagonal -->
 <g id="diagonal" class="node">
 <title>diagonal</title>
-<g id="a_diagonal"><a xlink:title="Open step">
-<path fill="#fff6e3" stroke="#c38b35" stroke-width="1.1" d="M399.5,-672C399.5,-672 266.5,-672 266.5,-672 260.5,-672 254.5,-666 254.5,-660 254.5,-660 254.5,-648 254.5,-648 254.5,-642 260.5,-636 266.5,-636 266.5,-636 399.5,-636 399.5,-636 405.5,-636 411.5,-642 411.5,-648 411.5,-648 411.5,-660 411.5,-660 411.5,-666 405.5,-672 399.5,-672"/>
-<text text-anchor="start" x="278" y="-658" font-family="DejaVu Sans" font-weight="bold" font-size="10.00" fill="#814e09">Equations (15)–(17)</text>
-<text text-anchor="start" x="264.5" y="-646.4" font-family="DejaVu Sans" font-size="12.00" fill="#142337">Diagonal variance rate</text>
+<g id="a_diagonal"><a xlink:title="Proved step">
+<path fill="#def4ec" stroke="#2e937a" stroke-width="1.1" d="M434.7,-672C434.7,-672 301.7,-672 301.7,-672 295.7,-672 289.7,-666 289.7,-660 289.7,-660 289.7,-648 289.7,-648 289.7,-642 295.7,-636 301.7,-636 301.7,-636 434.7,-636 434.7,-636 440.7,-636 446.7,-642 446.7,-648 446.7,-648 446.7,-660 446.7,-660 446.7,-666 440.7,-672 434.7,-672"/>
+<text text-anchor="start" x="313.2" y="-658" font-family="DejaVu Sans" font-weight="bold" font-size="10.00" fill="#12614f">Equations (15)–(17)</text>
+<text text-anchor="start" x="299.7" y="-646.4" font-family="DejaVu Sans" font-size="12.00" fill="#142337">Diagonal variance rate</text>
 </a>
 </g>
 </g>
 <!-- rate -->
 <g id="rate" class="node">
 <title>rate</title>
-<g id="a_rate"><a xlink:title="Open step">
-<path fill="#fff6e3" stroke="#c38b35" stroke-width="1.1" d="M395,-606C395,-606 271,-606 271,-606 265,-606 259,-600 259,-594 259,-594 259,-582 259,-582 259,-576 265,-570 271,-570 271,-570 395,-570 395,-570 401,-570 407,-576 407,-582 407,-582 407,-594 407,-594 407,-600 401,-606 395,-606"/>
-<text text-anchor="start" x="295" y="-592" font-family="DejaVu Sans" font-weight="bold" font-size="10.00" fill="#814e09">Equation (18)</text>
-<text text-anchor="start" x="269" y="-580.4" font-family="DejaVu Sans" font-size="12.00" fill="#142337">Error at the threshold</text>
+<g id="a_rate"><a xlink:title="Proved step">
+<path fill="#def4ec" stroke="#2e937a" stroke-width="1.1" d="M430.2,-606C430.2,-606 306.2,-606 306.2,-606 300.2,-606 294.2,-600 294.2,-594 294.2,-594 294.2,-582 294.2,-582 294.2,-576 300.2,-570 306.2,-570 306.2,-570 430.2,-570 430.2,-570 436.2,-570 442.2,-576 442.2,-582 442.2,-582 442.2,-594 442.2,-594 442.2,-600 436.2,-606 430.2,-606"/>
+<text text-anchor="start" x="330.2" y="-592" font-family="DejaVu Sans" font-weight="bold" font-size="10.00" fill="#12614f">Equation (18)</text>
+<text text-anchor="start" x="304.2" y="-580.4" font-family="DejaVu Sans" font-size="12.00" fill="#142337">Error at the threshold</text>
 </a>
 </g>
 </g>
 <!-- couple -->
 <g id="couple" class="node">
 <title>couple</title>
-<g id="a_couple"><a xlink:title="Cited input">
-<path fill="#eef2fb" stroke="#627ca9" stroke-width="1.1" d="M600,-606C600,-606 522,-606 522,-606 516,-606 510,-600 510,-594 510,-594 510,-582 510,-582 510,-576 516,-570 522,-570 522,-570 600,-570 600,-570 606,-570 612,-576 612,-582 612,-582 612,-594 612,-594 612,-600 606,-606 600,-606"/>
-<text text-anchor="start" x="530" y="-592" font-family="DejaVu Sans" font-weight="bold" font-size="10.00" fill="#304b80">Lemma 2.8</text>
-<text text-anchor="start" x="520" y="-580.4" font-family="DejaVu Sans" font-size="12.00" fill="#142337">Field coupling</text>
+<g id="a_couple"><a xlink:title="Proved step">
+<path fill="#def4ec" stroke="#2e937a" stroke-width="1.1" d="M259.2,-606C259.2,-606 181.2,-606 181.2,-606 175.2,-606 169.2,-600 169.2,-594 169.2,-594 169.2,-582 169.2,-582 169.2,-576 175.2,-570 181.2,-570 181.2,-570 259.2,-570 259.2,-570 265.2,-570 271.2,-576 271.2,-582 271.2,-582 271.2,-594 271.2,-594 271.2,-600 265.2,-606 259.2,-606"/>
+<text text-anchor="start" x="189.2" y="-592" font-family="DejaVu Sans" font-weight="bold" font-size="10.00" fill="#12614f">Lemma 2.8</text>
+<text text-anchor="start" x="179.2" y="-580.4" font-family="DejaVu Sans" font-size="12.00" fill="#142337">Field coupling</text>
 </a>
 </g>
 </g>
 <!-- boundary -->
 <g id="boundary" class="node">
 <title>boundary</title>
-<g id="a_boundary"><a xlink:title="Open step">
-<path fill="#fff6e3" stroke="#c38b35" stroke-width="1.1" d="M396,-540C396,-540 270,-540 270,-540 264,-540 258,-534 258,-528 258,-528 258,-516 258,-516 258,-510 264,-504 270,-504 270,-504 396,-504 396,-504 402,-504 408,-510 408,-516 408,-516 408,-528 408,-528 408,-534 402,-540 396,-540"/>
-<text text-anchor="start" x="301" y="-526" font-family="DejaVu Sans" font-weight="bold" font-size="10.00" fill="#814e09">Section 4.1</text>
-<text text-anchor="start" x="268" y="-514.4" font-family="DejaVu Sans" font-size="12.00" fill="#142337">Boundary events A, B</text>
+<g id="a_boundary"><a xlink:title="Proved step">
+<path fill="#def4ec" stroke="#2e937a" stroke-width="1.1" d="M431.2,-540C431.2,-540 305.2,-540 305.2,-540 299.2,-540 293.2,-534 293.2,-528 293.2,-528 293.2,-516 293.2,-516 293.2,-510 299.2,-504 305.2,-504 305.2,-504 431.2,-504 431.2,-504 437.2,-504 443.2,-510 443.2,-516 443.2,-516 443.2,-528 443.2,-528 443.2,-534 437.2,-540 431.2,-540"/>
+<text text-anchor="start" x="336.2" y="-526" font-family="DejaVu Sans" font-weight="bold" font-size="10.00" fill="#12614f">Section 4.1</text>
+<text text-anchor="start" x="303.2" y="-514.4" font-family="DejaVu Sans" font-size="12.00" fill="#142337">Boundary events A, B</text>
 </a>
 </g>
 </g>
 <!-- bulk -->
 <g id="bulk" class="node">
 <title>bulk</title>
-<g id="a_bulk"><a xlink:title="Open step">
-<path fill="#fff6e3" stroke="#c38b35" stroke-width="1.1" d="M552,-540C552,-540 462,-540 462,-540 456,-540 450,-534 450,-528 450,-528 450,-516 450,-516 450,-510 456,-504 462,-504 462,-504 552,-504 552,-504 558,-504 564,-510 564,-516 564,-516 564,-528 564,-528 564,-534 558,-540 552,-540"/>
-<text text-anchor="start" x="475" y="-526" font-family="DejaVu Sans" font-weight="bold" font-size="10.00" fill="#814e09">Section 4.1</text>
-<text text-anchor="start" x="460" y="-514.4" font-family="DejaVu Sans" font-size="12.00" fill="#142337">Interior event C</text>
+<g id="a_bulk"><a xlink:title="Proved step">
+<path fill="#def4ec" stroke="#2e937a" stroke-width="1.1" d="M265.2,-540C265.2,-540 175.2,-540 175.2,-540 169.2,-540 163.2,-534 163.2,-528 163.2,-528 163.2,-516 163.2,-516 163.2,-510 169.2,-504 175.2,-504 175.2,-504 265.2,-504 265.2,-504 271.2,-504 277.2,-510 277.2,-516 277.2,-516 277.2,-528 277.2,-528 277.2,-534 271.2,-540 265.2,-540"/>
+<text text-anchor="start" x="188.2" y="-526" font-family="DejaVu Sans" font-weight="bold" font-size="10.00" fill="#12614f">Section 4.1</text>
+<text text-anchor="start" x="173.2" y="-514.4" font-family="DejaVu Sans" font-size="12.00" fill="#142337">Interior event C</text>
 </a>
 </g>
 </g>
 <!-- events -->
 <g id="events" class="node">
 <title>events</title>
-<g id="a_events"><a xlink:title="Open result · reduction checked">
-<path fill="#eae6fa" stroke="#775dbc" stroke-width="2.2" d="M369,-474C369,-474 297,-474 297,-474 291,-474 285,-468 285,-462 285,-462 285,-450 285,-450 285,-444 291,-438 297,-438 297,-438 369,-438 369,-438 375,-438 381,-444 381,-450 381,-450 381,-462 381,-462 381,-468 375,-474 369,-474"/>
-<text text-anchor="start" x="302" y="-460" font-family="DejaVu Sans" font-weight="bold" font-size="10.00" fill="#4c348d">Lemma 4.1</text>
-<text text-anchor="start" x="295" y="-448.4" font-family="DejaVu Sans" font-size="12.00" fill="#142337">Good events</text>
+<g id="a_events"><a xlink:title="Proved step">
+<path fill="#def4ec" stroke="#2e937a" stroke-width="1.1" d="M404.2,-474C404.2,-474 332.2,-474 332.2,-474 326.2,-474 320.2,-468 320.2,-462 320.2,-462 320.2,-450 320.2,-450 320.2,-444 326.2,-438 332.2,-438 332.2,-438 404.2,-438 404.2,-438 410.2,-438 416.2,-444 416.2,-450 416.2,-450 416.2,-462 416.2,-462 416.2,-468 410.2,-474 404.2,-474"/>
+<text text-anchor="start" x="337.2" y="-460" font-family="DejaVu Sans" font-weight="bold" font-size="10.00" fill="#12614f">Lemma 4.1</text>
+<text text-anchor="start" x="330.2" y="-448.4" font-family="DejaVu Sans" font-size="12.00" fill="#142337">Good events</text>
 </a>
 </g>
 </g>
 <!-- cch -->
 <g id="cch" class="node">
 <title>cch</title>
-<g id="a_cch"><a xlink:title="Cited input">
-<path fill="#eef2fb" stroke="#627ca9" stroke-width="1.1" d="M257,-474C257,-474 143,-474 143,-474 137,-474 131,-468 131,-462 131,-462 131,-450 131,-450 131,-444 137,-438 143,-438 143,-438 257,-438 257,-438 263,-438 269,-444 269,-450 269,-450 269,-462 269,-462 269,-468 263,-474 257,-474"/>
-<text text-anchor="start" x="165" y="-460" font-family="DejaVu Sans" font-weight="bold" font-size="10.00" fill="#304b80">Equation (5)</text>
-<text text-anchor="start" x="141" y="-448.4" font-family="DejaVu Sans" font-size="12.00" fill="#142337">Lattice Poisson limit</text>
+<g id="a_cch"><a xlink:title="Proved step">
+<path fill="#def4ec" stroke="#2e937a" stroke-width="1.1" d="M291.2,-474C291.2,-474 177.2,-474 177.2,-474 171.2,-474 165.2,-468 165.2,-462 165.2,-462 165.2,-450 165.2,-450 165.2,-444 171.2,-438 177.2,-438 177.2,-438 291.2,-438 291.2,-438 297.2,-438 303.2,-444 303.2,-450 303.2,-450 303.2,-462 303.2,-462 303.2,-468 297.2,-474 291.2,-474"/>
+<text text-anchor="start" x="199.2" y="-460" font-family="DejaVu Sans" font-weight="bold" font-size="10.00" fill="#12614f">Equation (5)</text>
+<text text-anchor="start" x="175.2" y="-448.4" font-family="DejaVu Sans" font-size="12.00" fill="#142337">Lattice Poisson limit</text>
 </a>
 </g>
 </g>
 <!-- test -->
 <g id="test" class="node">
 <title>test</title>
-<g id="a_test"><a xlink:title="Open step">
-<path fill="#fff6e3" stroke="#c38b35" stroke-width="1.1" d="M406.5,-408C406.5,-408 259.5,-408 259.5,-408 253.5,-408 247.5,-402 247.5,-396 247.5,-396 247.5,-384 247.5,-384 247.5,-378 253.5,-372 259.5,-372 259.5,-372 406.5,-372 406.5,-372 412.5,-372 418.5,-378 418.5,-384 418.5,-384 418.5,-396 418.5,-396 418.5,-402 412.5,-408 406.5,-408"/>
-<text text-anchor="start" x="281.5" y="-394" font-family="DejaVu Sans" font-weight="bold" font-size="10.00" fill="#814e09">Equations (6)–(14)</text>
-<text text-anchor="start" x="257.5" y="-382.4" font-family="DejaVu Sans" font-size="12.00" fill="#142337">Test function comparison</text>
+<g id="a_test"><a xlink:title="Proved step">
+<path fill="#def4ec" stroke="#2e937a" stroke-width="1.1" d="M441.7,-408C441.7,-408 294.7,-408 294.7,-408 288.7,-408 282.7,-402 282.7,-396 282.7,-396 282.7,-384 282.7,-384 282.7,-378 288.7,-372 294.7,-372 294.7,-372 441.7,-372 441.7,-372 447.7,-372 453.7,-378 453.7,-384 453.7,-384 453.7,-396 453.7,-396 453.7,-402 447.7,-408 441.7,-408"/>
+<text text-anchor="start" x="316.7" y="-394" font-family="DejaVu Sans" font-weight="bold" font-size="10.00" fill="#12614f">Equations (6)–(14)</text>
+<text text-anchor="start" x="292.7" y="-382.4" font-family="DejaVu Sans" font-size="12.00" fill="#142337">Test function comparison</text>
 </a>
 </g>
 </g>
 <!-- metric -->
 <g id="metric" class="node">
 <title>metric</title>
-<g id="a_metric"><a xlink:title="Open step">
-<path fill="#fff6e3" stroke="#c38b35" stroke-width="1.1" d="M577.5,-408C577.5,-408 446.5,-408 446.5,-408 440.5,-408 434.5,-402 434.5,-396 434.5,-396 434.5,-384 434.5,-384 434.5,-378 440.5,-372 446.5,-372 446.5,-372 577.5,-372 577.5,-372 583.5,-372 589.5,-378 589.5,-384 589.5,-384 589.5,-396 589.5,-396 589.5,-402 583.5,-408 577.5,-408"/>
-<text text-anchor="start" x="476.5" y="-394" font-family="DejaVu Sans" font-weight="bold" font-size="10.00" fill="#814e09">Sections 3–4</text>
-<text text-anchor="start" x="444.5" y="-382.4" font-family="DejaVu Sans" font-size="12.00" fill="#142337">Vague metric criterion</text>
+<g id="a_metric"><a xlink:title="Proved step">
+<path fill="#def4ec" stroke="#2e937a" stroke-width="1.1" d="M160.7,-408C160.7,-408 29.7,-408 29.7,-408 23.7,-408 17.7,-402 17.7,-396 17.7,-396 17.7,-384 17.7,-384 17.7,-378 23.7,-372 29.7,-372 29.7,-372 160.7,-372 160.7,-372 166.7,-372 172.7,-378 172.7,-384 172.7,-384 172.7,-396 172.7,-396 172.7,-402 166.7,-408 160.7,-408"/>
+<text text-anchor="start" x="59.7" y="-394" font-family="DejaVu Sans" font-weight="bold" font-size="10.00" fill="#12614f">Sections 3–4</text>
+<text text-anchor="start" x="27.7" y="-382.4" font-family="DejaVu Sans" font-size="12.00" fill="#142337">Vague metric criterion</text>
 </a>
 </g>
 </g>
 <!-- compare -->
 <g id="compare" class="node">
 <title>compare</title>
-<g id="a_compare"><a xlink:title="Open result · reduction checked">
-<path fill="#eae6fa" stroke="#775dbc" stroke-width="2.2" d="M416,-342C416,-342 250,-342 250,-342 244,-342 238,-336 238,-330 238,-330 238,-318 238,-318 238,-312 244,-306 250,-306 250,-306 416,-306 416,-306 422,-306 428,-312 428,-318 428,-318 428,-330 428,-330 428,-336 422,-342 416,-342"/>
-<text text-anchor="start" x="302" y="-328" font-family="DejaVu Sans" font-weight="bold" font-size="10.00" fill="#4c348d">Lemma 3.1</text>
-<text text-anchor="start" x="248" y="-316.4" font-family="DejaVu Sans" font-size="12.00" fill="#142337">Coupled processes are close</text>
+<g id="a_compare"><a xlink:title="Proved step">
+<path fill="#def4ec" stroke="#2e937a" stroke-width="1.1" d="M451.2,-342C451.2,-342 285.2,-342 285.2,-342 279.2,-342 273.2,-336 273.2,-330 273.2,-330 273.2,-318 273.2,-318 273.2,-312 279.2,-306 285.2,-306 285.2,-306 451.2,-306 451.2,-306 457.2,-306 463.2,-312 463.2,-318 463.2,-318 463.2,-330 463.2,-330 463.2,-336 457.2,-342 451.2,-342"/>
+<text text-anchor="start" x="337.2" y="-328" font-family="DejaVu Sans" font-weight="bold" font-size="10.00" fill="#12614f">Lemma 3.1</text>
+<text text-anchor="start" x="283.2" y="-316.4" font-family="DejaVu Sans" font-size="12.00" fill="#142337">Coupled processes are close</text>
 </a>
 </g>
 </g>
 <!-- exist -->
 <g id="exist" class="node">
 <title>exist</title>
-<g id="a_exist"><a xlink:title="Open step">
-<path fill="#fff6e3" stroke="#c38b35" stroke-width="1.1" d="M555.5,-342C555.5,-342 456.5,-342 456.5,-342 450.5,-342 444.5,-336 444.5,-330 444.5,-330 444.5,-318 444.5,-318 444.5,-312 450.5,-306 456.5,-306 456.5,-306 555.5,-306 555.5,-306 561.5,-306 567.5,-312 567.5,-318 567.5,-318 567.5,-330 567.5,-330 567.5,-336 561.5,-342 555.5,-342"/>
-<text text-anchor="start" x="479.5" y="-328" font-family="DejaVu Sans" font-weight="bold" font-size="10.00" fill="#814e09">Section 2</text>
-<text text-anchor="start" x="454.5" y="-316.4" font-family="DejaVu Sans" font-size="12.00" fill="#142337">Lattice law exists</text>
+<g id="a_exist"><a xlink:title="Proved step">
+<path fill="#def4ec" stroke="#2e937a" stroke-width="1.1" d="M590.7,-342C590.7,-342 491.7,-342 491.7,-342 485.7,-342 479.7,-336 479.7,-330 479.7,-330 479.7,-318 479.7,-318 479.7,-312 485.7,-306 491.7,-306 491.7,-306 590.7,-306 590.7,-306 596.7,-306 602.7,-312 602.7,-318 602.7,-318 602.7,-330 602.7,-330 602.7,-336 596.7,-342 590.7,-342"/>
+<text text-anchor="start" x="514.7" y="-328" font-family="DejaVu Sans" font-weight="bold" font-size="10.00" fill="#12614f">Section 2</text>
+<text text-anchor="start" x="489.7" y="-316.4" font-family="DejaVu Sans" font-size="12.00" fill="#142337">Lattice law exists</text>
 </a>
 </g>
 </g>
 <!-- slutsky -->
 <g id="slutsky" class="node">
 <title>slutsky</title>
-<g id="a_slutsky"><a xlink:title="Open step">
-<path fill="#fff6e3" stroke="#c38b35" stroke-width="1.1" d="M390,-276C390,-276 276,-276 276,-276 270,-276 264,-270 264,-264 264,-264 264,-252 264,-252 264,-246 270,-240 276,-240 276,-240 390,-240 390,-240 396,-240 402,-246 402,-252 402,-252 402,-264 402,-264 402,-270 396,-276 390,-276"/>
-<text text-anchor="start" x="306.5" y="-262" font-family="DejaVu Sans" font-weight="bold" font-size="10.00" fill="#814e09">Section 3</text>
-<text text-anchor="start" x="274" y="-250.4" font-family="DejaVu Sans" font-size="12.00" fill="#142337">Slutsky on the cube</text>
+<g id="a_slutsky"><a xlink:title="Proved step">
+<path fill="#def4ec" stroke="#2e937a" stroke-width="1.1" d="M425.2,-276C425.2,-276 311.2,-276 311.2,-276 305.2,-276 299.2,-270 299.2,-264 299.2,-264 299.2,-252 299.2,-252 299.2,-246 305.2,-240 311.2,-240 311.2,-240 425.2,-240 425.2,-240 431.2,-240 437.2,-246 437.2,-252 437.2,-252 437.2,-264 437.2,-264 437.2,-270 431.2,-276 425.2,-276"/>
+<text text-anchor="start" x="341.7" y="-262" font-family="DejaVu Sans" font-weight="bold" font-size="10.00" fill="#12614f">Section 3</text>
+<text text-anchor="start" x="309.2" y="-250.4" font-family="DejaVu Sans" font-size="12.00" fill="#142337">Slutsky on the cube</text>
 </a>
 </g>
 </g>
@@ -331,29 +349,29 @@
 <g id="proj" class="node">
 <title>proj</title>
 <g id="a_proj"><a xlink:title="Proved step">
-<path fill="#def4ec" stroke="#2e937a" stroke-width="1.1" d="M236,-276C236,-276 110,-276 110,-276 104,-276 98,-270 98,-264 98,-264 98,-252 98,-252 98,-246 104,-240 110,-240 110,-240 236,-240 236,-240 242,-240 248,-246 248,-252 248,-252 248,-264 248,-264 248,-270 242,-276 236,-276"/>
-<text text-anchor="start" x="146.5" y="-262" font-family="DejaVu Sans" font-weight="bold" font-size="10.00" fill="#12614f">Section 3</text>
-<text text-anchor="start" x="108" y="-250.4" font-family="DejaVu Sans" font-size="12.00" fill="#142337">Continuous projection</text>
+<path fill="#def4ec" stroke="#2e937a" stroke-width="1.1" d="M271.2,-276C271.2,-276 145.2,-276 145.2,-276 139.2,-276 133.2,-270 133.2,-264 133.2,-264 133.2,-252 133.2,-252 133.2,-246 139.2,-240 145.2,-240 145.2,-240 271.2,-240 271.2,-240 277.2,-240 283.2,-246 283.2,-252 283.2,-252 283.2,-264 283.2,-264 283.2,-270 277.2,-276 271.2,-276"/>
+<text text-anchor="start" x="181.7" y="-262" font-family="DejaVu Sans" font-weight="bold" font-size="10.00" fill="#12614f">Section 3</text>
+<text text-anchor="start" x="143.2" y="-250.4" font-family="DejaVu Sans" font-size="12.00" fill="#142337">Continuous projection</text>
 </a>
 </g>
 </g>
 <!-- poisson -->
 <g id="poisson" class="node">
 <title>poisson</title>
-<g id="a_poisson"><a xlink:title="Open step">
-<path fill="#fff6e3" stroke="#c38b35" stroke-width="1.1" d="M562,-276C562,-276 430,-276 430,-276 424,-276 418,-270 418,-264 418,-264 418,-252 418,-252 418,-246 424,-240 430,-240 430,-240 562,-240 562,-240 568,-240 574,-246 574,-252 574,-252 574,-264 574,-264 574,-270 568,-276 562,-276"/>
-<text text-anchor="start" x="469.5" y="-262" font-family="DejaVu Sans" font-weight="bold" font-size="10.00" fill="#814e09">Section 3</text>
-<text text-anchor="start" x="428" y="-250.4" font-family="DejaVu Sans" font-size="12.00" fill="#142337">Project the Poisson law</text>
+<g id="a_poisson"><a xlink:title="Proved step">
+<path fill="#def4ec" stroke="#2e937a" stroke-width="1.1" d="M597.2,-276C597.2,-276 465.2,-276 465.2,-276 459.2,-276 453.2,-270 453.2,-264 453.2,-264 453.2,-252 453.2,-252 453.2,-246 459.2,-240 465.2,-240 465.2,-240 597.2,-240 597.2,-240 603.2,-240 609.2,-246 609.2,-252 609.2,-252 609.2,-264 609.2,-264 609.2,-270 603.2,-276 597.2,-276"/>
+<text text-anchor="start" x="504.7" y="-262" font-family="DejaVu Sans" font-weight="bold" font-size="10.00" fill="#12614f">Section 3</text>
+<text text-anchor="start" x="463.2" y="-250.4" font-family="DejaVu Sans" font-size="12.00" fill="#142337">Project the Poisson law</text>
 </a>
 </g>
 </g>
 <!-- main -->
 <g id="main" class="node">
 <title>main</title>
-<g id="a_main"><a xlink:title="Open result · reduction checked">
-<path fill="#eae6fa" stroke="#775dbc" stroke-width="2.2" d="M406.5,-210C406.5,-210 259.5,-210 259.5,-210 253.5,-210 247.5,-204 247.5,-198 247.5,-198 247.5,-186 247.5,-186 247.5,-180 253.5,-174 259.5,-174 259.5,-174 406.5,-174 406.5,-174 412.5,-174 418.5,-180 418.5,-186 418.5,-186 418.5,-198 418.5,-198 418.5,-204 412.5,-210 406.5,-210"/>
-<text text-anchor="start" x="297.5" y="-196" font-family="DejaVu Sans" font-weight="bold" font-size="10.00" fill="#4c348d">Theorem 2.2</text>
-<text text-anchor="start" x="257.5" y="-184.4" font-family="DejaVu Sans" font-size="12.00" fill="#142337">Poisson limit on the torus</text>
+<g id="a_main"><a xlink:title="Proved step">
+<path fill="#def4ec" stroke="#2e937a" stroke-width="1.1" d="M441.7,-210C441.7,-210 294.7,-210 294.7,-210 288.7,-210 282.7,-204 282.7,-198 282.7,-198 282.7,-186 282.7,-186 282.7,-180 288.7,-174 294.7,-174 294.7,-174 441.7,-174 441.7,-174 447.7,-174 453.7,-180 453.7,-186 453.7,-186 453.7,-198 453.7,-198 453.7,-204 447.7,-210 441.7,-210"/>
+<text text-anchor="start" x="332.7" y="-196" font-family="DejaVu Sans" font-weight="bold" font-size="10.00" fill="#12614f">Theorem 2.2</text>
+<text text-anchor="start" x="292.7" y="-184.4" font-family="DejaVu Sans" font-size="12.00" fill="#142337">Poisson limit on the torus</text>
 </a>
 </g>
 </g>
@@ -361,9 +379,9 @@
 <g id="tail" class="node">
 <title>tail</title>
 <g id="a_tail"><a xlink:title="Proved step">
-<path fill="#def4ec" stroke="#2e937a" stroke-width="1.1" d="M126.5,-210C126.5,-210 17.5,-210 17.5,-210 11.5,-210 5.5,-204 5.5,-198 5.5,-198 5.5,-186 5.5,-186 5.5,-180 11.5,-174 17.5,-174 17.5,-174 126.5,-174 126.5,-174 132.5,-174 138.5,-180 138.5,-186 138.5,-186 138.5,-198 138.5,-198 138.5,-204 132.5,-210 126.5,-210"/>
-<text text-anchor="start" x="40" y="-196" font-family="DejaVu Sans" font-weight="bold" font-size="10.00" fill="#12614f">Section 2.1</text>
-<text text-anchor="start" x="15.5" y="-184.4" font-family="DejaVu Sans" font-size="12.00" fill="#142337">Upper&#45;tail intensity</text>
+<path fill="#def4ec" stroke="#2e937a" stroke-width="1.1" d="M161.7,-210C161.7,-210 52.7,-210 52.7,-210 46.7,-210 40.7,-204 40.7,-198 40.7,-198 40.7,-186 40.7,-186 40.7,-180 46.7,-174 52.7,-174 52.7,-174 161.7,-174 161.7,-174 167.7,-174 173.7,-180 173.7,-186 173.7,-186 173.7,-198 173.7,-198 173.7,-204 167.7,-210 161.7,-210"/>
+<text text-anchor="start" x="75.2" y="-196" font-family="DejaVu Sans" font-weight="bold" font-size="10.00" fill="#12614f">Section 2.1</text>
+<text text-anchor="start" x="50.7" y="-184.4" font-family="DejaVu Sans" font-size="12.00" fill="#142337">Upper&#45;tail intensity</text>
 </a>
 </g>
 </g>
@@ -371,29 +389,29 @@
 <g id="zero" class="node">
 <title>zero</title>
 <g id="a_zero"><a xlink:title="Proved step">
-<path fill="#def4ec" stroke="#2e937a" stroke-width="1.1" d="M132,-144C132,-144 12,-144 12,-144 6,-144 0,-138 0,-132 0,-132 0,-120 0,-120 0,-114 6,-108 12,-108 12,-108 132,-108 132,-108 138,-108 144,-114 144,-120 144,-120 144,-132 144,-132 144,-138 138,-144 132,-144"/>
-<text text-anchor="start" x="37" y="-130" font-family="DejaVu Sans" font-weight="bold" font-size="10.00" fill="#12614f">Equation (4)</text>
-<text text-anchor="start" x="10" y="-118.4" font-family="DejaVu Sans" font-size="12.00" fill="#142337">Poisson void formula</text>
+<path fill="#def4ec" stroke="#2e937a" stroke-width="1.1" d="M167.2,-144C167.2,-144 47.2,-144 47.2,-144 41.2,-144 35.2,-138 35.2,-132 35.2,-132 35.2,-120 35.2,-120 35.2,-114 41.2,-108 47.2,-108 47.2,-108 167.2,-108 167.2,-108 173.2,-108 179.2,-114 179.2,-120 179.2,-120 179.2,-132 179.2,-132 179.2,-138 173.2,-144 167.2,-144"/>
+<text text-anchor="start" x="72.2" y="-130" font-family="DejaVu Sans" font-weight="bold" font-size="10.00" fill="#12614f">Equation (4)</text>
+<text text-anchor="start" x="45.2" y="-118.4" font-family="DejaVu Sans" font-size="12.00" fill="#142337">Poisson void formula</text>
 </a>
 </g>
 </g>
 <!-- void -->
 <g id="void" class="node">
 <title>void</title>
-<g id="a_void"><a xlink:title="Open step">
-<path fill="#fff6e3" stroke="#c38b35" stroke-width="1.1" d="M295.5,-144C295.5,-144 172.5,-144 172.5,-144 166.5,-144 160.5,-138 160.5,-132 160.5,-132 160.5,-120 160.5,-120 160.5,-114 166.5,-108 172.5,-108 172.5,-108 295.5,-108 295.5,-108 301.5,-108 307.5,-114 307.5,-120 307.5,-120 307.5,-132 307.5,-132 307.5,-138 301.5,-144 295.5,-144"/>
-<text text-anchor="start" x="202" y="-130" font-family="DejaVu Sans" font-weight="bold" font-size="10.00" fill="#814e09">Section 2.1</text>
-<text text-anchor="start" x="170.5" y="-118.4" font-family="DejaVu Sans" font-size="12.00" fill="#142337">Void&#45;event continuity</text>
+<g id="a_void"><a xlink:title="Proved step">
+<path fill="#def4ec" stroke="#2e937a" stroke-width="1.1" d="M330.7,-144C330.7,-144 207.7,-144 207.7,-144 201.7,-144 195.7,-138 195.7,-132 195.7,-132 195.7,-120 195.7,-120 195.7,-114 201.7,-108 207.7,-108 207.7,-108 330.7,-108 330.7,-108 336.7,-108 342.7,-114 342.7,-120 342.7,-120 342.7,-132 342.7,-132 342.7,-138 336.7,-144 330.7,-144"/>
+<text text-anchor="start" x="237.2" y="-130" font-family="DejaVu Sans" font-weight="bold" font-size="10.00" fill="#12614f">Section 2.1</text>
+<text text-anchor="start" x="205.7" y="-118.4" font-family="DejaVu Sans" font-size="12.00" fill="#142337">Void&#45;event continuity</text>
 </a>
 </g>
 </g>
 <!-- scale -->
 <g id="scale" class="node">
 <title>scale</title>
-<g id="a_scale"><a xlink:title="Open step">
-<path fill="#fff6e3" stroke="#c38b35" stroke-width="1.1" d="M512,-144C512,-144 370,-144 370,-144 364,-144 358,-138 358,-132 358,-132 358,-120 358,-120 358,-114 364,-108 370,-108 370,-108 512,-108 512,-108 518,-108 524,-114 524,-120 524,-120 524,-132 524,-132 524,-138 518,-144 512,-144"/>
-<text text-anchor="start" x="406" y="-130" font-family="DejaVu Sans" font-weight="bold" font-size="10.00" fill="#814e09">Equation (3)</text>
-<text text-anchor="start" x="368" y="-118.4" font-family="DejaVu Sans" font-size="12.00" fill="#142337">Eventually positive scale</text>
+<g id="a_scale"><a xlink:title="Proved step">
+<path fill="#def4ec" stroke="#2e937a" stroke-width="1.1" d="M547.2,-144C547.2,-144 405.2,-144 405.2,-144 399.2,-144 393.2,-138 393.2,-132 393.2,-132 393.2,-120 393.2,-120 393.2,-114 399.2,-108 405.2,-108 405.2,-108 547.2,-108 547.2,-108 553.2,-108 559.2,-114 559.2,-120 559.2,-120 559.2,-132 559.2,-132 559.2,-138 553.2,-144 547.2,-144"/>
+<text text-anchor="start" x="441.2" y="-130" font-family="DejaVu Sans" font-weight="bold" font-size="10.00" fill="#12614f">Equation (3)</text>
+<text text-anchor="start" x="403.2" y="-118.4" font-family="DejaVu Sans" font-size="12.00" fill="#142337">Eventually positive scale</text>
 </a>
 </g>
 </g>
@@ -401,19 +419,19 @@
 <g id="max" class="node">
 <title>max</title>
 <g id="a_max"><a xlink:title="Proved step">
-<path fill="#def4ec" stroke="#2e937a" stroke-width="1.1" d="M693.5,-144C693.5,-144 552.5,-144 552.5,-144 546.5,-144 540.5,-138 540.5,-132 540.5,-132 540.5,-120 540.5,-120 540.5,-114 546.5,-108 552.5,-108 552.5,-108 693.5,-108 693.5,-108 699.5,-108 705.5,-114 705.5,-120 705.5,-120 705.5,-132 705.5,-132 705.5,-138 699.5,-144 693.5,-144"/>
-<text text-anchor="start" x="574.5" y="-130" font-family="DejaVu Sans" font-weight="bold" font-size="10.00" fill="#12614f">Equations (2)–(4)</text>
-<text text-anchor="start" x="550.5" y="-118.4" font-family="DejaVu Sans" font-size="12.00" fill="#142337">Maximum event identity</text>
+<path fill="#def4ec" stroke="#2e937a" stroke-width="1.1" d="M728.7,-144C728.7,-144 587.7,-144 587.7,-144 581.7,-144 575.7,-138 575.7,-132 575.7,-132 575.7,-120 575.7,-120 575.7,-114 581.7,-108 587.7,-108 587.7,-108 728.7,-108 728.7,-108 734.7,-108 740.7,-114 740.7,-120 740.7,-120 740.7,-132 740.7,-132 740.7,-138 734.7,-144 728.7,-144"/>
+<text text-anchor="start" x="609.7" y="-130" font-family="DejaVu Sans" font-weight="bold" font-size="10.00" fill="#12614f">Equations (2)–(4)</text>
+<text text-anchor="start" x="585.7" y="-118.4" font-family="DejaVu Sans" font-size="12.00" fill="#142337">Maximum event identity</text>
 </a>
 </g>
 </g>
 <!-- gumbel -->
 <g id="gumbel" class="node">
 <title>gumbel</title>
-<g id="a_gumbel"><a xlink:title="Open result · reduction checked">
-<path fill="#eae6fa" stroke="#775dbc" stroke-width="2.2" d="M423.5,-78C423.5,-78 242.5,-78 242.5,-78 236.5,-78 230.5,-72 230.5,-66 230.5,-66 230.5,-54 230.5,-54 230.5,-48 236.5,-42 242.5,-42 242.5,-42 423.5,-42 423.5,-42 429.5,-42 435.5,-48 435.5,-54 435.5,-54 435.5,-66 435.5,-66 435.5,-72 429.5,-78 423.5,-78"/>
-<text text-anchor="start" x="296" y="-64" font-family="DejaVu Sans" font-weight="bold" font-size="10.00" fill="#4c348d">Corollary 2.3</text>
-<text text-anchor="start" x="240.5" y="-52.4" font-family="DejaVu Sans" font-size="12.00" fill="#142337">Gumbel limit for the maximum</text>
+<g id="a_gumbel"><a xlink:title="Proved step">
+<path fill="#def4ec" stroke="#2e937a" stroke-width="1.1" d="M458.7,-78C458.7,-78 277.7,-78 277.7,-78 271.7,-78 265.7,-72 265.7,-66 265.7,-66 265.7,-54 265.7,-54 265.7,-48 271.7,-42 277.7,-42 277.7,-42 458.7,-42 458.7,-42 464.7,-42 470.7,-48 470.7,-54 470.7,-54 470.7,-66 470.7,-66 470.7,-72 464.7,-78 458.7,-78"/>
+<text text-anchor="start" x="331.2" y="-64" font-family="DejaVu Sans" font-weight="bold" font-size="10.00" fill="#12614f">Corollary 2.3</text>
+<text text-anchor="start" x="275.7" y="-52.4" font-family="DejaVu Sans" font-size="12.00" fill="#142337">Gumbel limit for the maximum</text>
 </a>
 </g>
 </g>
