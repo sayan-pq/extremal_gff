@@ -1,17 +1,20 @@
 # Extremal process of the zero-average Gaussian free field for d ≥ 3
 
+[![Build and verify](https://github.com/sayan-pq/extremal_gff/actions/workflows/build.yml/badge.svg?branch=main)](https://github.com/sayan-pq/extremal_gff/actions/workflows/build.yml)
+[![Comparators](https://github.com/sayan-pq/extremal_gff/actions/workflows/comparators.yml/badge.svg?branch=main)](https://github.com/sayan-pq/extremal_gff/actions/workflows/comparators.yml)
+
 Lean 4 formalization of [Sayan Das and Rajat Subhra Hazra, arXiv:1808.03500v1](https://arxiv.org/abs/1808.03500v1). The numbering follows the [arXiv PDF](https://arxiv.org/pdf/1808.03500v1).
 
 **Status** — Lean proves Theorem 2.2, Corollary 2.3, Lemmas 2.4–2.8, Lemma 3.1, Lemma 4.1, and the cited lattice Poisson limit in equation (5). The formalization uses standard Mathlib and Lean’s standard axioms.
 
-## Start here
+## Verified results
 
 | Paper | Lean declaration | Meaning |
 |---|---|---|
-| [Theorem 2.2](https://arxiv.org/pdf/1808.03500v1#page=3) | [`Theorem22`](ZeroAverageGFF/Main.lean#L42) | The laws of the extremal processes converge weakly on the space of point measures with the vague topology. The limit is Poisson with intensity dt ⊗ e⁻ᶻ dz. |
-| [Corollary 2.3](https://arxiv.org/pdf/1808.03500v1#page=4) | [`Corollary23`](ZeroAverageGFF/Main.lean#L53) | At every real z, the probability that all field values are at most `a_N z + b_N` tends to exp(−exp(−z)), with the constants evaluated at N = nᵈ. |
-| Lemma 3.1 | [`Lemma31`](ZeroAverageGFF/Comparison.lean) | A coupling makes the two processes on the cube close in probability in a metric inducing vague convergence. |
-| Lemma 4.1 | [`Lemma41`](ZeroAverageGFF/Coupling.lean) | The two boundary failure probabilities and the interior discrepancy probability vanish. |
+| [Theorem 2.2](https://arxiv.org/pdf/1808.03500v1#page=3) | [`theorem_2_2`](ZeroAverageGFF/PaperReduction.lean) | The laws of the extremal processes converge weakly on the space of point measures with the vague topology. The limit is Poisson with intensity dt ⊗ e⁻ᶻ dz. |
+| [Corollary 2.3](https://arxiv.org/pdf/1808.03500v1#page=4) | [`corollary_2_3`](ZeroAverageGFF/PaperReduction.lean) | At every real z, the probability that all field values are at most `a_N z + b_N` tends to exp(−exp(−z)), with the constants evaluated at N = nᵈ. |
+| Lemma 3.1 | [`lemma_3_1`](ZeroAverageGFF/PaperReduction.lean) | A coupling makes the two processes on the cube close in probability in a metric inducing vague convergence. |
+| Lemma 4.1 | [`lemma_4_1`](ZeroAverageGFF/PaperReduction.lean) | The two boundary failure probabilities and the interior discrepancy probability vanish. |
 
 ## Proof dependencies
 
@@ -38,22 +41,32 @@ Arrows point from inputs to conclusions. The graph follows the mathematical argu
 - [GreenEstimates.lean](ZeroAverageGFF/GreenEstimates.lean) states Lemmas 2.4 and 2.7 for distinct sites. Their negative powers of distance are singular at zero, and §4.1 uses them off the diagonal. The diagonal is treated in (17) and (18).
 - Lean gives total meanings to division, series and integrals. The value of the scale at n = 1 does not affect the limit. The development proves summability of the lattice Green series, integrability of the centered heat kernel in dimensions at least three, and positivity of the limiting variance.
 
-## Reproduce
+## Build and verification
 
-Use [elan](https://lean-lang.org/install/) with the included Lean 4.37.1 toolchain and pinned Mathlib manifest. In the project directory run
+Install [Elan](https://lean-lang.org/install/), then run from the repository root.
 
 ```sh
 lake exe cache get
 lake build
-lake env lean scripts/Audit.lean
+lake env lean Verification/Audit.lean
 ```
 
-The audit prints the types of the principal statements, the assumptions of their reductions, and the axioms used. The audited declarations use only `propext`, `Classical.choice` and `Quot.sound`.
+The project pins Lean and Mathlib to v4.37.1. The audit inspects compiled project declarations for proof placeholders and unexpected axioms. For a broader report on intermediate results, run `lake env lean scripts/Audit.lean`.
 
-To update the graph after changing a declaration, run the following command with Python 3.9+ and Graphviz installed.
+## Automated verification
+
+Both workflows run on pushes to `main`, pull requests targeting `main`, and manual dispatch.
+
+- **Build and verify** builds the proof modules and runs the declaration audit.
+- **Comparators** checks the types of Theorem 2.2 and Corollary 2.3 against the frozen definitions in [Verification/Challenge.lean](Verification/Challenge.lean). The reference shares the Gaussian-field and point-measure types and the vague topology. Lean checks definitional equality and verifies that each proof depends only on `propext`, `Classical.choice`, and `Quot.sound`.
+
+To run the comparator locally after fetching the Mathlib cache:
 
 ```sh
-python3 scripts/graph.py
+lake build ZeroAverageGFF Verification.Challenge
+lake env lean Verification/Compare.lean
 ```
 
-Edit the dependency table in [scripts/graph.py](scripts/graph.py) when a proof changes. Its output includes the Lean source excerpts in a self-contained viewer. The paper links require internet access.
+## Regenerate the dependency graph
+
+With Python 3.9+ and Graphviz installed, run `python3 scripts/graph.py`. The curated dependency table lives in [scripts/graph.py](scripts/graph.py).
